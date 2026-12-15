@@ -1,0 +1,169 @@
+---
+title: "Công ty mẫu: một ví dụ định giá với mọi giả định mở"
+description: "Bài mẫu định giá Công ty CP Mẫu, doanh nghiệp hư cấu, từ dự phóng dòng tiền đến vùng giá trị mỗi cổ phiếu bằng đồng Việt Nam."
+pubDate: 2026-12-04
+category: phan-tich-co-phieu
+tags: [dcf, vi-du, san-xuat, co-ban]
+ticker: DEMO
+exchange: HOSE
+dataAsOf: 2026-09-30
+keyFigures:
+  - label: "Doanh thu 2025"
+    value: "3.460 tỷ"
+    delta: "+10,9%"
+  - label: "Biên EBIT 2025"
+    value: "12,5%"
+    delta: "+0,5 điểm"
+  - label: "FCFF 2025"
+    value: "270 tỷ"
+    delta: "+10,2%"
+  - label: "Giá trị mỗi cổ phiếu"
+    value: "25.600–35.400 VNĐ"
+    delta: "kịch bản cơ sở"
+math: true
+draft: false
+sample: true
+---
+
+import StatementTable from '../../components/StatementTable.astro';
+import Callout from '../../components/Callout.astro';
+import Footnote from '../../components/Footnote.astro';
+import ValuationSummary from '../../components/ValuationSummary.astro';
+import LineChart from '../../components/chart/LineChart.astro';
+import data from '../../data/mau-phan-tich-cong-ty/financials.json';
+
+Công ty CP Mẫu (DEMO) là một doanh nghiệp hư cấu. Bài này dùng nó để trình bày đầy đủ một
+quy trình định giá bằng đồng Việt Nam: dự phóng doanh thu, tính dòng tiền tự do, chọn chi phí vốn,
+ước lượng giá trị cuối kỳ và đi đến vùng giá trị mỗi cổ phiếu.<Footnote id="1">Công ty CP Mẫu, mã DEMO,
+không tồn tại. Mọi số liệu trong bài được tạo ra để minh họa và không được dùng cho bất kỳ quyết
+định đầu tư nào.</Footnote>
+
+Bài mẫu có một mục đích: cho thấy một bài phân tích trông như thế nào khi mọi giả định
+được đặt cạnh nhau. Nó không phải dự báo và không phải khuyến nghị.
+
+## Doanh nghiệp
+
+Công ty CP Mẫu là doanh nghiệp sản xuất nội thất, bán trong nước và xuất khẩu. Doanh thu chia làm ba
+mảng: nội thất dân dụng, nội thất văn phòng và phụ tùng. Kênh bán gồm đại lý, dự án và bán trực
+tuyến. Biên lợi nhuận gộp của mảng dân dụng thấp hơn nhưng ổn định; mảng dự án có biên cao hơn
+nhưng phụ thuộc vào chu kỳ xây dựng.
+
+Trong bài này, giả định doanh nghiệp không có thay đổi lớn về cấu trúc sở hữu, không phát hành
+thêm cổ phiếu và duy trì chính sách cổ tức ổn định. Đây là những giả định, không phải dữ kiện.
+
+## Số liệu
+
+Các số liệu dưới đây là hư cấu, được xây dựng để có một chuỗi nhất quán từ doanh thu đến FCFF.
+
+<StatementTable
+  n={1}
+  title="Kết quả kinh doanh và dòng tiền tự do, 2023–2026E"
+  unit="tỷ đồng"
+  columns={['2023', '2024', '2025', '2026E']}
+  rows={[
+    { label: 'Doanh thu', values: [2850, 3120, 3460, 3780] },
+    { label: 'EBIT', values: [342, 375, 433, 491], kind: 'subtotal' },
+    { label: 'Thuế (20%)', values: [-68, -75, -87, -98] },
+    { label: 'NOPAT', values: [274, 300, 346, 393] },
+    { label: 'Khấu hao', values: [120, 132, 145, 158] },
+    { label: 'Capex', values: [-150, -165, -180, -195] },
+    { label: 'Tăng vốn lưu động', values: [-24, -22, -41, -46] },
+    { label: 'FCFF', values: [220, 245, 270, 310], kind: 'total' },
+  ]}
+/>
+
+Doanh thu tăng trưởng khoảng 9–10% mỗi năm. Biên EBIT tăng dần từ 12,0% lên 13,0%, nhờ cơ cấu
+sản phẩm dịch chuyển về mảng có biên cao hơn. Capex tăng theo doanh thu; vốn lưu động chiếm khoảng
+6% doanh thu tăng thêm.
+
+<LineChart
+  n={1}
+  title="Doanh thu và dòng tiền tự do, 2023–2026E"
+  description="Doanh thu tăng từ 2.850 tỷ đồng năm 2023 lên 3.780 tỷ đồng năm 2026E; FCFF tăng từ 220 tỷ lên 310 tỷ đồng."
+  caption="Doanh thu và FCFF, 2023–2026E (tỷ đồng)."
+  labels={data.years}
+  series={[
+    { name: 'Doanh thu', values: data.revenue, color: 1 },
+    { name: 'FCFF', values: data.fcff, color: 2, dash: true },
+  ]}
+  unit="vnd"
+  source="Dữ liệu hư cấu của bài mẫu"
+/>
+
+## Giả định định giá
+
+<Callout kind="assumptions" label="Giả định chính">
+<p>WACC 12,5%; tăng trưởng dài hạn 3,5%; thuế suất hiệu dụng 20%; nợ ròng 240 tỷ đồng; 120 triệu
+cổ phiếu đang lưu hành. Giai đoạn dự phóng rõ ràng 2027–2031, sau đó dùng mô hình tăng trưởng
+đều.</p>
+</Callout>
+
+Chi phí vốn được xây từ lợi suất trái phiếu chính phủ giả định 4,5%, phần bù rủi ro vốn cổ phần
+8,0% và beta 1,25. Chi phí vốn chủ là 14,5%. Chi phí vay trước thuế 9,5%, sau thuế 7,6%. Với cơ
+cấu 70% vốn chủ và 30% nợ, WACC xấp xỉ 12,4%, làm tròn 12,5%. Đây là các đầu vào giả định, không
+phải dữ liệu thị trường tại một ngày cụ thể.<Footnote id="2">Công thức và cách chọn từng đầu vào
+được trình bày trong phần phương pháp của trang. Khung FCFF và giá trị cuối kỳ theo Damodaran,
+<em>Investment Valuation</em> (3rd ed., 2012) và Koller, Goedhart và Wessels, <em>Valuation</em>
+(7th ed., 2020).</Footnote>
+
+FCFF được dự phóng từ 310 tỷ đồng năm 2026 lên khoảng 415 tỷ đồng năm 2031, với tốc độ giảm dần.
+Giá trị cuối kỳ dùng tăng trưởng 3,5%, thấp hơn tăng trưởng danh nghĩa dài hạn giả định của nền
+kinh tế.
+
+## Kết quả
+
+Với các giả định trên, giá trị doanh nghiệp xấp xỉ 3.806 tỷ đồng. Trừ nợ ròng 240 tỷ đồng, giá trị
+vốn chủ là 3.566 tỷ đồng, tương đương 29.719 VNĐ mỗi cổ phiếu.
+
+<ValuationSummary
+  low={25600}
+  high={35400}
+  currency="VNĐ"
+  method="DCF, kịch bản cơ sở"
+  asOf={new Date('2026-09-30T00:00:00Z')}
+/>
+
+Vùng 25.600–35.400 VNĐ không phải một dự báo giá. Đó là kết quả của việc thay đổi WACC trong
+khoảng 11,5–13,5% và tăng trưởng dài hạn trong khoảng 3,0–4,0%, giữ nguyên các giả định khác. Mọi
+điểm trong vùng đều có thể tái lập từ mô hình.
+
+## Độ nhạy
+
+<StatementTable
+  n={2}
+  title="Giá trị mỗi cổ phiếu theo WACC và tăng trưởng dài hạn"
+  unit="VNĐ/cổ phiếu"
+  columns={['g = 3,0%', 'g = 3,5%', 'g = 4,0%']}
+  rows={[
+    { label: 'WACC 11,5%', values: [32276, 33750, 35420] },
+    { label: 'WACC 12,5%', values: [28598, 29719, 30973] },
+    { label: 'WACC 13,5%', values: [25623, 26497, 27462] },
+  ]}
+/>
+
+Bảng này cho thấy hai điều. Thứ nhất, thay đổi 1 điểm phần trăm WACC làm giá trị thay đổi khoảng
+10–14%. Thứ hai, thay đổi 0,5 điểm phần trăm tăng trưởng dài hạn cũng có tác động đáng kể. Vì
+vậy một con số duy nhất sẽ tạo cảm giác chính xác không có thật.
+
+## Điều gì làm thay đổi câu trả lời
+
+- **Tăng trưởng doanh thu.** Nếu doanh thu chỉ tăng 6% mỗi năm thay vì 9–10%, FCFF giảm và giá trị
+  giảm theo.
+- **Biên EBIT.** Biên 13% là giả định có cải thiện. Nếu biên giữ ở 12%, giá trị giảm khoảng 8%.
+- **Capex.** Nếu doanh nghiệp phải đầu tư thêm để duy trì năng lực, FCFF giảm.
+- **Vốn lưu động.** Tăng trưởng nhanh kéo theo phải thu và tồn kho tăng; nếu bỏ qua, mô hình quá
+  lạc quan.
+- **WACC.** Lãi suất và phần bù rủi ro thay đổi làm vùng giá trị dịch chuyển mạnh.
+
+## Giới hạn
+
+Đây là bài mẫu, không phải phân tích doanh nghiệp thật. Mô hình bỏ qua lợi ích cổ đông thiểu số,
+nợ chuyển đổi, các khoản mục bất thường và chu kỳ ngành. Một mô hình thật cần được kiểm tra với
+báo cáo tài chính, thuyết minh và dữ liệu thị trường có ngày cụ thể.<Footnote id="3">Bài mẫu dùng
+số liệu tròn và không trích dẫn báo cáo tài chính nào. Mọi số liệu chỉ nhằm minh họa cách trình
+bày.</Footnote>
+
+<Callout kind="warning" label="Dữ liệu hư cấu">
+<p>Không sử dụng bất kỳ con số nào trong bài này cho quyết định đầu tư. Công ty, mã chứng khoán và
+toàn bộ số liệu đều là hư cấu.</p>
+</Callout>

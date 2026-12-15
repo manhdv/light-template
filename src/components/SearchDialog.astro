@@ -1,0 +1,43 @@
+---
+import { CATEGORIES, CATEGORY_META, SITE } from '../site.config';
+---
+
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-dialog__inner">
+    <div class="search-dialog__head">
+      <h2 id="search-dialog-title">Tìm kiếm {SITE.name}</h2>
+      <button type="button" class="search-close" data-search-close>Đóng</button>
+    </div>
+
+    <form class="search-field" role="search" data-search-form>
+      <label class="sr-only" for="search-dialog-input">Tìm bài viết</label>
+      <input
+        type="search"
+        id="search-dialog-input"
+        name="q"
+        placeholder="Định giá, DCF, cổ phiếu…"
+        autocomplete="off"
+        spellcheck="false"
+        data-search-input
+      />
+    </form>
+
+    <div class="search-filters">
+      <label for="search-dialog-category">Danh mục</label>
+      <select id="search-dialog-category" data-search-category>
+        <option value="">Tất cả danh mục</option>
+        {CATEGORIES.map((category) => (
+          <option value={category}>{CATEGORY_META[category].label}</option>
+        ))}
+      </select>
+    </div>
+
+    <p class="search-status" data-search-status aria-live="polite"></p>
+    <ul class="search-results" data-search-results></ul>
+
+    <p class="search-page__fallback">
+      Xem <a href="/posts/">toàn bộ bài viết</a>, <a href="/tags/">chủ đề</a>, hoặc{' '}
+      <a href="/search/">trang tìm kiếm</a>.
+    </p>
+  </div>
+</dialog>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReportIndex from '../../../../components/ReportIndex.astro';
+import Pagination from '../../../../components/Pagination.astro';
+import { CATEGORY_META, SITE, type Category } from '../../../../site.config';
+import { getActiveCategories, getPublishedPosts, paginate, type Post } from '../../../../lib/posts';
+
+interface Props {
+  category: Category;
+  pagePosts: Post[];
+  page: number;
+  total: number;
+}
+
+const { category, pagePosts, page, total } = Astro.props;
+const meta = CATEGORY_META[category];
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const categories = getActiveCategories(posts);
+  return categories.flatMap((category) => {
+    const categoryPosts = posts.filter((post) => post.data.category === category);
+    const pages = paginate(categoryPosts, 20);
+    return pages.slice(1).map((pagePosts, index) => ({
+      params: { cat: category, page: String(index + 2) },
+      props: { category, pagePosts, page: index + 2, total: pages.length },
+    }));
+  });
+}
+---
+
+<BaseLayout
+  title={`${meta.label} — trang ${page} — ${SITE.name}`}
+  description={meta.description}
+>
+  <div class="page-header">
+    <p class="label">Danh mục</p>
+    <h1>{meta.label}</h1>
+    <p class="page-header__description">{meta.description}</p>
+    <p class="page-header__meta">Trang {page}/{total}</p>
+  </div>
+
+  <ReportIndex posts={pagePosts} startIndex={(page - 1) * 20} />
+  <Pagination page={page} total={total} base={`/category/${category}/`} label={`Các trang ${meta.label}`} />
+</BaseLayout>

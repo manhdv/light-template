@@ -1,0 +1,78 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SITE } from '../../site.config';
+---
+
+<!-- Owner-reviewed legal copy; not legal advice. -->
+
+<PageLayout
+  eyebrow="Pháp lý"
+  title="Điều khoản sử dụng"
+  description={`Các điều khoản áp dụng khi đọc và sử dụng nội dung của ${SITE.name}.`}
+>
+  <p class="data-note">Ngày có hiệu lực: <time datetime="2026-12-12">12/12/2026</time>.</p>
+
+  <h2>Chấp nhận</h2>
+  <p>
+    Khi truy cập {SITE.name}, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không
+    sử dụng trang. Các điều khoản áp dụng cho mọi khách truy cập, kể cả người đăng ký bản tin.
+  </p>
+
+  <h2>Sử dụng nội dung</h2>
+  <p>
+    Nội dung được cung cấp để đọc và nghiên cứu với mục đích cá nhân, phi thương mại. Bạn có thể
+    trích dẫn đoạn ngắn kèm ghi nguồn và liên kết. Bạn không được đăng lại phần lớn nội dung, thu
+    thập dữ liệu trang ở quy mô lớn, hoặc dùng nội dung để huấn luyện mô hình thương mại mà không có
+    sự cho phép bằng văn bản.
+  </p>
+
+  <h2>Sở hữu trí tuệ</h2>
+  <p>
+    Văn bản, biểu đồ và thiết kế thuộc chủ sở hữu trang trừ khi có ghi chú khác. Tên doanh nghiệp,
+    mã chứng khoán và trích đoạn báo cáo tài chính vẫn thuộc chủ sở hữu tương ứng và được dùng để
+    nhận diện và bình luận.
+  </p>
+
+  <h2>Không phải lời khuyên chuyên môn</h2>
+  <p>
+    Nội dung chỉ mang tính giáo dục và không phải lời khuyên đầu tư, pháp lý, thuế hay kế toán. Xem{' '}
+    <a href="/disclaimer/">miễn trừ trách nhiệm</a>, là một phần của các điều khoản này.
+  </p>
+
+  <h2>Không bảo đảm</h2>
+  <p>
+    Trang được cung cấp “nguyên trạng” và “theo khả dụng”, không kèm bất kỳ bảo đảm nào, dù rõ ràng
+    hay ngụ ý, bao gồm độ chính xác, sự phù hợp cho một mục đích cụ thể hoặc không xâm phạm quyền
+    của bên thứ ba.
+  </p>
+
+  <h2>Giới hạn trách nhiệm</h2>
+  <p>
+    Trong phạm vi pháp luật cho phép, chủ sở hữu trang không chịu trách nhiệm cho thiệt hại gián
+    tiếp, ngẫu nhiên, đặc biệt, hệ quả hoặc trừng phạt, hoặc cho bất kỳ tổn thất nào phát sinh từ
+    việc dựa vào nội dung.
+  </p>
+
+  <h2>Liên kết và quảng cáo bên thứ ba</h2>
+  <p>
+    Trang có thể liên kết đến nguồn bên ngoài và hiển thị quảng cáo. Các bên thứ ba đó chịu trách
+    nhiệm về nội dung, sản phẩm và thực tiễn quyền riêng tư của họ.
+  </p>
+
+  <h2>Thay đổi</h2>
+  <p>
+    Các điều khoản này có thể được cập nhật. Ngày có hiệu lực phía trên phản ánh phiên bản mới nhất.
+    Việc tiếp tục sử dụng sau thay đổi đồng nghĩa với chấp nhận.
+  </p>
+
+  <h2>Luật áp dụng và tranh chấp</h2>
+  <p>
+    Các điều khoản này được điều chỉnh bởi pháp luật Việt Nam, không xét đến quy tắc xung đột pháp
+    luật. Không nội dung nào ở đây giới hạn các quyền bắt buộc mà bạn có theo pháp luật nơi bạn cư
+    trú. Tranh chấp được giải quyết tại tòa án có thẩm quyền, trừ khi pháp luật bắt buộc quy định
+    khác.
+  </p>
+
+  <h2>Liên hệ</h2>
+  <p>Câu hỏi về các điều khoản này: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+</PageLayout>

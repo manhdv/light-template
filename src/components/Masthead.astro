@@ -1,0 +1,60 @@
+---
+import { CATEGORY_META, SITE, type Category } from '../site.config';
+import { formatDate } from '../lib/format';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  variant?: 'home' | 'compact';
+  categories: Category[];
+  updated?: Date | null;
+  currentPath?: string;
+}
+
+const { variant = 'compact', categories, updated = null, currentPath = '' } = Astro.props;
+const isActive = (href: string) =>
+  href === '/posts/' ? currentPath.startsWith('/posts/') : currentPath === href;
+---
+
+<div class:list={['masthead', `masthead--${variant}`]}>
+  <div class="wrap">
+    <div class="masthead__top">
+      <a class="masthead__wordmark" href="/">{SITE.name}</a>
+      {variant === 'home' && updated ? (
+        <p class="masthead__meta">
+          Cập nhật <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+        </p>
+      ) : (
+        <p class="masthead__meta">Phân tích độc lập · Chỉ mang tính giáo dục</p>
+      )}
+    </div>
+
+    {variant === 'home' && <p class="masthead__tagline">{SITE.tagline}</p>}
+
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <ul class="site-nav__links">
+        <li><a href="/posts/" aria-current={isActive('/posts/') ? 'page' : undefined}>Tất cả bài viết</a></li>
+        {categories.map((category) => (
+          <li>
+            <a
+              href={`/category/${category}/`}
+              aria-current={currentPath === `/category/${category}/` ? 'page' : undefined}
+            >
+              {CATEGORY_META[category].short}
+            </a>
+          </li>
+        ))}
+        <li><a href="/tags/" aria-current={isActive('/tags/') ? 'page' : undefined}>Chủ đề</a></li>
+        <li><a href="/about/" aria-current={isActive('/about/') ? 'page' : undefined}>Giới thiệu</a></li>
+        <li><a href="/methodology/" aria-current={isActive('/methodology/') ? 'page' : undefined}>Phương pháp</a></li>
+      </ul>
+      <div class="site-nav__end">
+        <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog">
+          Tìm kiếm <kbd>Ctrl K</kbd>
+        </button>
+        <ThemeToggle />
+      </div>
+    </nav>
+
+    <div class="rule-double" aria-hidden="true"></div>
+  </div>
+</div>

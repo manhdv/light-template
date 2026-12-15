@@ -1,0 +1,19 @@
+---
+interface Props {
+  page: number;
+  total: number;
+  base: string;
+  label?: string;
+}
+
+const { page, total, base, label = 'Phân trang' } = Astro.props;
+const hrefFor = (target: number) => (target === 1 ? base : `${base}page/${target}/`);
+const previous = page > 1 ? hrefFor(page - 1) : null;
+const next = page < total ? hrefFor(page + 1) : null;
+---
+
+<nav class="pagination" aria-label={label}>
+  {previous ? <a href={previous} rel="prev">← Mới hơn</a> : <span aria-hidden="true"></span>}
+  <span class="pagination__status">Trang {page}/{total}</span>
+  {next ? <a href={next} rel="next">Cũ hơn →</a> : <span aria-hidden="true"></span>}
+</nav>

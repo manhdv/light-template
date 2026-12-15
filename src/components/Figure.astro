@@ -1,0 +1,39 @@
+---
+import { Picture } from 'astro:assets';
+
+interface Props {
+  src?: ImageMetadata;
+  alt?: string;
+  caption: string;
+  source?: string;
+  n: number;
+}
+
+const { src, alt, caption, source, n } = Astro.props;
+
+if (src && !alt?.trim()) {
+  throw new Error(`Figure ${n}: alt text is required for content images.`);
+}
+---
+
+<figure class="figure">
+  {src ? (
+    <Picture
+      src={src}
+      alt={alt ?? ''}
+      widths={[480, 720, 1080, 1200]}
+      sizes="(min-width: 1100px) 720px, 100vw"
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <slot />
+  )}
+  <figcaption>
+    <span class="figure__num">Hình {n}.</span>{' '}
+    {caption}
+    {source && <span class="figure__source">Nguồn: {source}</span>}
+  </figcaption>
+</figure>

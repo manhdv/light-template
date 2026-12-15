@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ReportIndex from '../../../components/ReportIndex.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { CATEGORY_META, SITE, type Category } from '../../../site.config';
+import { getActiveCategories, getPublishedPosts, paginate, type Post } from '../../../lib/posts';
+
+interface Props {
+  category: Category;
+  pagePosts: Post[];
+  total: number;
+  count: number;
+}
+
+const { category, pagePosts, total, count } = Astro.props;
+const meta = CATEGORY_META[category];
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const categories = getActiveCategories(posts);
+  return categories.map((category) => {
+    const categoryPosts = posts.filter((post) => post.data.category === category);
+    const pages = paginate(categoryPosts, 20);
+    return {
+      params: { cat: category },
+      props: { category, pagePosts: pages[0] ?? [], total: pages.length, count: categoryPosts.length },
+    };
+  });
+}
+---
+
+<BaseLayout
+  title={`${meta.label} — ${SITE.name}`}
+  description={meta.description}
+>
+  <div class="page-header">
+    <p class="label">Danh mục</p>
+    <h1>{meta.label}</h1>
+    <p class="page-header__description">{meta.description}</p>
+    <p class="page-header__meta">{count} bài viết</p>
+  </div>
+
+  <ReportIndex posts={pagePosts} />
+  {total > 1 && <Pagination page={1} total={total} base={`/category/${category}/`} label={`Các trang ${meta.label}`} />}
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  kind?: 'assumptions' | 'note' | 'warning';
+  label?: string;
+}
+
+const { kind = 'note', label } = Astro.props;
+const defaultLabel = {
+  assumptions: 'Giả định',
+  note: 'Ghi chú',
+  warning: 'Cảnh báo',
+}[kind];
+---
+
+<div class:list={['callout', `callout--${kind}`]}>
+  <p class="callout__label label">{label ?? defaultLabel}</p>
+  <slot />
+</div>

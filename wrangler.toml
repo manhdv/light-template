@@ -1,0 +1,19 @@
+# Cloudflare Workers Static Assets configuration.
+#
+# The Cloudflare Workers Builds project runs:
+#   Build command:  npm run build
+#   Deploy command: npx wrangler deploy
+#
+# `wrangler deploy` uploads ./dist as static assets. This is the configuration
+# for the Workers Builds project (the log shows "Executing user deploy command:
+# npx wrangler deploy"). A true Cloudflare Pages project is configured in the
+# dashboard and deployed with `npx wrangler pages deploy dist` instead; see
+# deploy-cloudflare.md.
+#
+# Rename `name` if the Cloudflare project is named differently.
+name = "light-template"
+compatibility_date = "2026-12-08"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"

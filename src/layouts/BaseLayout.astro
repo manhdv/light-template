@@ -1,0 +1,156 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Masthead from '../components/Masthead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import { SITE } from '../site.config';
+import { getActiveCategories, getPublishedPosts, getNewestUpdate } from '../lib/posts';
+
+const adsEnabled = import.meta.env.PUBLIC_ADS_DISABLED === 'false';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  masthead?: 'home' | 'compact';
+  math?: boolean;
+  bodyClass?: string;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  pagefind?: { title?: string; date?: string; ticker?: string };
+}
+
+const {
+  title,
+  description,
+  canonical,
+  image,
+  type = 'website',
+  noindex = false,
+  masthead = 'compact',
+  math = false,
+  bodyClass,
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+  pagefind,
+} = Astro.props;
+
+const posts = await getPublishedPosts();
+const categories = getActiveCategories(posts);
+const updated = getNewestUpdate(posts);
+const path = Astro.url.pathname;
+const canonicalUrl = canonical ?? new URL(path, SITE.url).href;
+const isHome = path === '/';
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: SITE.locale,
+  publisher: { '@type': 'Organization', name: SITE.author },
+};
+---
+
+<!doctype html>
+<html lang={SITE.locale.split('-')[0]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FBFAF7" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {}
+    </script>
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonicalUrl}
+      image={image}
+      type={type}
+      noindex={noindex}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      jsonLd={jsonLd ?? (isHome ? websiteJsonLd : undefined)}
+    />
+    <link
+      rel="preload"
+      href="/fonts/source-serif-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/plex-sans-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {math && <link rel="stylesheet" href="/katex/katex.min.css" />}
+    {pagefind?.title && <meta data-pagefind-meta="title" content={pagefind.title} />}
+    {pagefind?.date && <meta data-pagefind-meta="date" content={pagefind.date} />}
+    {pagefind?.ticker && <meta data-pagefind-meta="ticker" content={pagefind.ticker} />}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Bỏ qua đến nội dung</a>
+
+    <header class="site-header">
+      <Masthead
+        variant={masthead}
+        categories={categories}
+        updated={updated}
+        currentPath={path}
+      />
+    </header>
+
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+
+    <SiteFooter />
+    <SearchDialog />
+    <script src="../scripts/search.ts"></script>
+    {adsEnabled && <script src="../scripts/ads.ts"></script>}
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const button = document.querySelector('[data-theme-toggle]');
+        if (!button) return;
+        const label = button.querySelector('[data-theme-toggle-label]');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const sync = () => {
+          const dark = root.dataset.theme === 'dark';
+          button.hidden = false;
+          button.setAttribute('aria-pressed', String(dark));
+          button.setAttribute(
+            'aria-label',
+            dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối',
+          );
+          if (label) label.textContent = dark ? 'Sáng' : 'Tối';
+          if (meta) meta.setAttribute('content', dark ? '#0F1419' : '#FBFAF7');
+        };
+        button.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          if (next === 'dark') root.dataset.theme = 'dark';
+          else delete root.dataset.theme;
+          try {
+            localStorage.setItem('theme', next);
+          } catch {}
+          sync();
+        });
+        sync();
+      })();
+    </script>
+  </body>
+</html>

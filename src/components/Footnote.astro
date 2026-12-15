@@ -1,0 +1,16 @@
+---
+import { addFootnote } from '../lib/footnotes';
+
+interface Props {
+  id: string | number;
+}
+
+const { id } = Astro.props;
+const noteId = String(id);
+const html = await Astro.slots.render('default');
+addFootnote(Astro.url.pathname, noteId, html);
+---
+
+<sup class="footnote-ref" id={`fnref-${noteId}`}>
+  <a href={`#fn-${noteId}`} aria-label={`Chú thích ${noteId}`}>{noteId}</a>
+</sup>

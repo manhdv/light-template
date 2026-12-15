@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TagList from '../../components/TagList.astro';
+import { CATEGORIES, CATEGORY_META, SITE } from '../../site.config';
+import { getPublishedPosts, getTags } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const tags = getTags(posts);
+const activeCategories = CATEGORIES.filter((category) =>
+  posts.some((post) => post.data.category === category),
+);
+---
+
+<BaseLayout
+  title={`Tìm kiếm — ${SITE.name}`}
+  description={`Tìm kiếm trong kho bài viết của ${SITE.name} theo tiêu đề, danh mục và chủ đề.`}
+  noindex
+>
+  <div class="page-header">
+    <p class="label">Tìm kiếm</p>
+    <h1>Tìm trong kho bài viết</h1>
+    <p class="page-header__description">
+      Tìm kiếm toàn văn trong mọi bài định giá, phương pháp và ghi chú báo cáo tài chính đã công bố.
+    </p>
+  </div>
+
+  <div class="search-page" data-search-page>
+    <form class="search-field" role="search" data-search-form>
+      <label class="sr-only" for="search-page-input">Tìm bài viết</label>
+      <input
+        type="search"
+        id="search-page-input"
+        name="q"
+        placeholder="Định giá, DCF, cổ phiếu…"
+        autocomplete="off"
+        spellcheck="false"
+        data-search-input
+      />
+      <button class="button" type="submit">Tìm</button>
+    </form>
+
+    <div class="search-filters">
+      <label for="search-page-category">Danh mục</label>
+      <select id="search-page-category" data-search-category>
+        <option value="">Tất cả danh mục</option>
+        {CATEGORIES.map((category) => (
+          <option value={category}>{CATEGORY_META[category].label}</option>
+        ))}
+      </select>
+    </div>
+
+    <p class="search-status" data-search-status aria-live="polite">Nhập một từ để tìm trong kho bài viết.</p>
+    <ul class="search-results" data-search-results></ul>
+
+    <p class="notice search-dev-note" data-search-dev-note hidden>
+      Tìm kiếm dùng Pagefind, nên chỉ mục chỉ tồn tại sau khi dựng bản production. Chạy{' '}
+      <code>npm run build &amp;&amp; npm run preview</code> để kiểm tra.
+    </p>
+
+    <div class="search-page__fallback">
+      <h2>Xem mà không cần JavaScript</h2>
+      {activeCategories.length > 0 ? (
+        <>
+          <p>Danh mục</p>
+          <ul class="tag-list">
+            {activeCategories.map((category) => (
+              <li><a href={`/category/${category}/`}>{CATEGORY_META[category].label}</a></li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p>Chưa có danh mục nào có bài đã công bố.</p>
+      )}
+      {tags.size > 0 ? (
+        <>
+          <p>Chủ đề</p>
+          <TagList tags={[...tags.keys()]} label="Tất cả chủ đề" />
+        </>
+      ) : (
+        <p><a href="/posts/">Xem tất cả bài viết</a></p>
+      )}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import { SITE } from '../site.config';
+
+interface Props {
+  compact?: boolean;
+  title?: string;
+  formId?: string;
+}
+
+const {
+  compact = false,
+  title = `Bản tin ${SITE.name}`,
+  formId = 'newsletter',
+} = Astro.props;
+
+const action = SITE.newsletterAction;
+const configured = action.trim().length > 0;
+const emailId = `${formId}-email`;
+const noteId = `${formId}-note`;
+---
+
+<section class:list={['newsletter', compact && 'newsletter--compact']} aria-labelledby={`${formId}-title`}>
+  <h2 class="newsletter__title" id={`${formId}-title`}>{title}</h2>
+  <p class="newsletter__note" id={noteId}>
+    Nhận email khi có bài định giá hoặc phương pháp mới. Không dự báo, không quảng cáo.
+  </p>
+  {configured ? (
+    <form class="newsletter__form" method="post" action={action} aria-describedby={noteId}>
+      <label class="sr-only" for={emailId}>Địa chỉ email</label>
+      <input
+        type="email"
+        id={emailId}
+        name="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="ban@vidu.com"
+      />
+      <div class="newsletter__hp" aria-hidden="true">
+        <label for={`${formId}-company`}>Để trống trường này</label>
+        <input
+          type="text"
+          id={`${formId}-company`}
+          name="company"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+      <button class="button" type="submit">Đăng ký</button>
+    </form>
+  ) : (
+    <p class="newsletter__privacy">
+      Bản tin chưa mở đăng ký. Gửi email đến{' '}
+      <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> để được thông báo khi mở.
+    </p>
+  )}
+  {configured && (
+    <p class="newsletter__privacy">
+      Khi đăng ký, bạn đồng ý với <a href="/privacy/">chính sách quyền riêng tư</a>. Có thể hủy
+      đăng ký bất kỳ lúc nào.
+    </p>
+  )}
+</section>

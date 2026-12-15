@@ -1,0 +1,90 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SITE } from '../../site.config';
+---
+
+<!-- Owner-reviewed legal copy; not legal advice. -->
+
+<PageLayout
+  eyebrow="Pháp lý"
+  title="Chính sách quyền riêng tư"
+  description="Trang thu thập những gì, cookie quảng cáo có thể được đặt ra sao và cách thực hiện quyền của bạn."
+>
+  <p class="data-note">Ngày có hiệu lực: <time datetime="2026-12-12">12/12/2026</time>.</p>
+
+  <h2>Tóm tắt</h2>
+  <p>
+    {SITE.name} là một trang tĩnh. Trang không có tài khoản người dùng, không có phần bình luận và
+    không dùng công cụ phân tích. Dữ liệu chỉ rời trình duyệt của bạn ở hai nơi: biểu mẫu bản tin,
+    nếu bạn chọn đăng ký, và quảng cáo, nếu quảng cáo được bật và bạn đã đồng ý ở nơi pháp luật yêu
+    cầu.
+  </p>
+
+  <h2>Thông tin trang thu thập</h2>
+  <ul>
+    <li>
+      <strong>Nhật ký máy chủ.</strong> Nhà cung cấp dịch vụ lưu trữ có thể ghi lại dữ liệu yêu cầu
+      tiêu chuẩn (địa chỉ IP, tác nhân người dùng, URL được yêu cầu, thời điểm) cho mục đích bảo mật
+      và vận hành. Thời hạn lưu do nhà cung cấp quyết định.
+    </li>
+    <li>
+      <strong>Bản tin.</strong> Nếu bạn gửi biểu mẫu, địa chỉ email được gửi đến nhà cung cấp bản
+      tin được cấu hình trong điểm cuối của biểu mẫu và được lưu tại đó cho đến khi bạn hủy đăng ký.
+      Địa chỉ chỉ dùng để gửi bài mới và không được bán.
+    </li>
+    <li>
+      <strong>Tìm kiếm.</strong> Tìm kiếm toàn văn chạy trong trình duyệt của bạn trên một chỉ mục
+      tĩnh. Trang không gửi truy vấn đến máy chủ.
+    </li>
+  </ul>
+
+  <h2>Cookie và quảng cáo</h2>
+  <p>
+    Trang không tự đặt cookie. Nếu quảng cáo được bật, Google AdSense và các đối tác có thể đặt
+    cookie hoặc dùng công nghệ tương tự để phân phối và đo lường quảng cáo. Tại Khu vực Kinh tế
+    châu Âu và Vương quốc Anh, quảng cáo chỉ được yêu cầu sau khi bạn phản hồi thông báo đồng ý
+    đã được Google chứng nhận.
+  </p>
+  <p>
+    Các nhà cung cấp bên thứ ba, bao gồm Google, có thể dùng cookie để phân phối quảng cáo dựa trên
+    những lần truy cập trước của bạn vào trang này và các trang khác. Bạn có thể từ chối quảng cáo
+    cá nhân hóa tại <a href="https://adssettings.google.com/" rel="noopener">Cài đặt quảng cáo Google</a>,
+    hoặc từ chối cookie của nhà cung cấp bên thứ ba tại{' '}
+    <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.
+  </p>
+  <p>
+    Quảng cáo không bao giờ hiển thị trên trang này, và trang không tự xây dựng nền tảng quản lý
+    đồng ý riêng: thông báo đồng ý được cấu hình bên trong AdSense bởi chủ sở hữu.
+  </p>
+
+  <h2>Căn cứ pháp lý (EEA/Vương quốc Anh)</h2>
+  <ul>
+    <li>Bản tin: sự đồng ý của bạn, có thể rút lại bất kỳ lúc nào bằng cách hủy đăng ký.</li>
+    <li>Nhật ký máy chủ: lợi ích hợp pháp về bảo mật và vận hành ổn định.</li>
+    <li>Quảng cáo: sự đồng ý khi pháp luật yêu cầu, nếu không thì lợi ích hợp pháp tùy theo lựa chọn của bạn.</li>
+  </ul>
+
+  <h2>Quyền của bạn</h2>
+  <p>
+    Tùy nơi cư trú, bạn có thể có quyền truy cập, chỉnh sửa, xóa, hạn chế hoặc phản đối việc xử lý
+    dữ liệu cá nhân, quyền chuyển dữ liệu và quyền khiếu nại với cơ quan có thẩm quyền. Để thực
+    hiện quyền, liên hệ <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Liên kết hủy đăng
+    ký có trong mọi email bản tin.
+  </p>
+
+  <h2>Lưu trữ và chuyển dữ liệu quốc tế</h2>
+  <p>
+    Địa chỉ email bản tin được lưu đến khi hủy đăng ký, cộng thêm thời gian nhà cung cấp cần để
+    chặn gửi lại. Nhà cung cấp lưu trữ và bản tin có thể xử lý dữ liệu ngoài quốc gia của bạn; biện
+    pháp bảo vệ của họ được mô tả trong chính sách quyền riêng tư của họ.
+  </p>
+
+  <h2>Trẻ em</h2>
+  <p>Trang dành cho độc giả trưởng thành và không hướng đến trẻ em dưới 16 tuổi.</p>
+
+  <h2>Thay đổi</h2>
+  <p>Thay đổi quan trọng sẽ được phản ánh ở ngày có hiệu lực phía trên.</p>
+
+  <h2>Liên hệ</h2>
+  <p>Câu hỏi về chính sách này: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+</PageLayout>

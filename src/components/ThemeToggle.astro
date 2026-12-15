@@ -1,0 +1,17 @@
+---
+/**
+ * Theme toggle. The inline script in BaseLayout restores the saved theme before
+ * paint and removes the `hidden` attribute; with JavaScript disabled the button
+ * never appears and the site stays in its light default.
+ */
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Chuyển sang giao diện tối"
+  hidden
+>
+  <span data-theme-toggle-label>Tối</span>
+</button>

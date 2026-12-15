@@ -1,0 +1,64 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SITE } from '../../site.config';
+---
+
+<!-- Owner-reviewed legal copy; not legal advice. -->
+
+<PageLayout
+  eyebrow="Pháp lý"
+  title="Miễn trừ trách nhiệm"
+  description={`${SITE.name} công bố nội dung giáo dục. Không nội dung nào ở đây là lời khuyên đầu tư hay khuyến nghị mua bán.`}
+>
+  <p class="data-note">Ngày có hiệu lực: <time datetime="2026-12-12">12/12/2026</time>.</p>
+
+  <h2>Chỉ nhằm mục đích giáo dục</h2>
+  <p>
+    Toàn bộ nội dung trên trang được cung cấp để tham khảo và học tập. Đây không phải lời khuyên
+    đầu tư, pháp lý, thuế hay kế toán, và không phải khuyến nghị, lời chào mua, hay đề nghị mua
+    bán bất kỳ chứng khoán nào hoặc theo đuổi bất kỳ chiến lược đầu tư nào.
+  </p>
+
+  <h2>Không hình thành quan hệ tư vấn</h2>
+  <p>
+    Việc đọc trang này không tạo ra quan hệ cố vấn–khách hàng, quan hệ ủy thác hay bất kỳ quan hệ
+    nghề nghiệp nào khác. Tác giả không hành động với tư cách cố vấn của bạn và không biết tình
+    hình tài chính, mục tiêu hay khả năng chấp nhận rủi ro của bạn.
+  </p>
+
+  <h2>Định giá là giả định, không phải dự báo</h2>
+  <p>
+    Một vùng định giá mô tả điều mà một tập giả định rõ ràng hàm ý. Các giả định khác nhau tạo ra
+    những vùng khác nhau. Mô hình có thể có lỗi, báo cáo tài chính có thể được điều chỉnh lại, và
+    kết quả tương lai sẽ khác mọi dự phóng. Hiệu quả trong quá khứ không dự báo kết quả tương lai.
+  </p>
+
+  <h2>Độ chính xác và cập nhật</h2>
+  <p>
+    Các con số được cho là chính xác tại ngày dữ liệu đã nêu, nhưng không có bảo đảm nào. Bài viết
+    có thể được cập nhật hoặc đính chính mà không báo trước. Bạn nên kiểm tra lại mọi con số với
+    báo cáo tài chính hoặc công bố thông tin gốc trước khi sử dụng.
+  </p>
+
+  <h2>Công bố vị thế nắm giữ</h2>
+  <p>
+    Tại thời điểm công bố, tác giả không nắm giữ cổ phiếu của doanh nghiệp được phân tích trong
+    bài, trừ khi bài viết nói rõ điều ngược lại. Nếu vị thế thay đổi, thông tin sẽ được cập nhật
+    trong bài liên quan.
+  </p>
+
+  <h2>Liên kết bên ngoài</h2>
+  <p>
+    Các liên kết đến báo cáo tài chính, nhà cung cấp dữ liệu và trang khác chỉ nhằm thuận tiện.
+    {SITE.name} không kiểm soát những trang đó và không chịu trách nhiệm về nội dung của họ.
+  </p>
+
+  <h2>Giới hạn trách nhiệm</h2>
+  <p>
+    Trong phạm vi pháp luật cho phép, chủ sở hữu trang không chịu trách nhiệm cho bất kỳ tổn thất
+    hoặc thiệt hại nào phát sinh từ việc sử dụng hoặc dựa vào nội dung của trang này.
+  </p>
+
+  <h2>Liên hệ</h2>
+  <p>Câu hỏi: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+</PageLayout>

@@ -1,0 +1,71 @@
+---
+interface LegendItem {
+  label: string;
+  color?: number;
+  tone?: 'pos' | 'neg' | 'ink';
+  dash?: boolean;
+  block?: boolean;
+}
+
+interface Props {
+  n: number;
+  title: string;
+  description: string;
+  caption: string;
+  source?: string;
+  legend?: LegendItem[];
+  headers: string[];
+  rows: string[][];
+}
+
+const { n, title, caption, source, legend, headers, rows } = Astro.props;
+---
+
+<figure class="chart" aria-labelledby={`chart-${n}-caption`}>
+  {legend && legend.length > 1 && (
+    <ul class="chart__legend">
+      {legend.map((item) => (
+        <li style={`color: var(${item.tone ? `--${item.tone}` : `--chart-${item.color}`})`}>
+          <span
+            class:list={[
+              'chart__key',
+              item.dash && 'chart__key--dashed',
+              item.block && 'chart__key--block',
+            ]}
+            aria-hidden="true"
+          ></span>
+          <span>{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <slot />
+
+  <figcaption id={`chart-${n}-caption`}>
+    <span class="chart__num">Hình {n}.</span>{' '}
+    {caption}
+    {source && <span class="chart__source">Nguồn: {source}</span>}
+  </figcaption>
+
+  <details class="chart__details">
+    <summary>Bảng dữ liệu cho hình {n}</summary>
+    <table>
+      <caption class="sr-only">{title}: dữ liệu gốc</caption>
+      <thead>
+        <tr>
+          {headers.map((header) => <th scope="col">{header}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            {row.map((cell, index) =>
+              index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>

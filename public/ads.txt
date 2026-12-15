@@ -1,0 +1,3 @@
+# Replace pub-XXXXXXXXXXXXXXXX with your real AdSense publisher ID before launch.
+# Format: <ad network domain>, <publisher ID>, DIRECT, <certification authority ID>
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

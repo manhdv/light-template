@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../site.config';
+import { getPublishedPosts, getTags } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const tags = getTags(posts);
+---
+
+<BaseLayout
+  title={`Chủ đề — ${SITE.name}`}
+  description={`Xem ${SITE.name} theo chủ đề: ngành, mã chứng khoán, phương pháp và kỹ thuật định giá.`}
+>
+  <div class="page-header">
+    <p class="label">Chỉ mục</p>
+    <h1>Chủ đề</h1>
+    <p class="page-header__description">
+      Mọi thẻ được dùng trong kho bài viết, kèm số bài. Thẻ có ít hơn ba bài vẫn được giữ để điều
+      hướng nhưng bị loại khỏi công cụ tìm kiếm.
+    </p>
+  </div>
+
+  {tags.size > 0 ? (
+    <div class="tag-index">
+      {[...tags.entries()].map(([tag, count]) => (
+        <a href={`/tags/${tag}/`}>
+          {tag}
+          <span>{count}</span>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <div class="empty-state">
+      <p>Chưa có chủ đề nào.</p>
+      <p><a href="/posts/">Xem kho bài viết</a> thay thế.</p>
+    </div>
+  )}
+</BaseLayout>

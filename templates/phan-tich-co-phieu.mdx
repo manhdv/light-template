@@ -1,0 +1,104 @@
+---
+title: "TODO: Tên doanh nghiệp: câu hỏi bài viết trả lời"
+description: "TODO: 80–170 ký tự. Nêu doanh nghiệp, câu hỏi, phương pháp và điều người đọc kiểm tra được."
+pubDate: 2026-12-12
+category: phan-tich-co-phieu
+tags: [ma-ck, nganh, dcf]
+ticker: "TODO"
+exchange: HOSE
+dataAsOf: 2026-09-30
+math: true
+keyFigures:
+  - label: "Doanh thu 2025"
+    value: "TODO"
+    delta: "TODO"
+  - label: "Biên EBIT"
+    value: "TODO"
+  - label: "Dòng tiền tự do"
+    value: "TODO"
+  - label: "Vùng giá trị"
+    value: "TODO"
+    delta: "mỗi cổ phiếu"
+draft: true
+sample: false
+---
+
+import StatementTable from '../../components/StatementTable.astro';
+import Callout from '../../components/Callout.astro';
+import Footnote from '../../components/Footnote.astro';
+import ValuationSummary from '../../components/ValuationSummary.astro';
+import RangeChart from '../../components/chart/RangeChart.astro';
+
+{/*
+  Khung phân tích doanh nghiệp.
+  Đọc AGENTS.md trước. Mọi số liệu gắn với doanh nghiệp thật phải truy được đến báo cáo tài chính;
+  giả định phải được ghi rõ. Kết quả là một vùng và phương pháp, không phải xếp hạng hay giá mục tiêu.
+*/}
+
+TODO: Mở bài 2–3 đoạn. Nêu doanh nghiệp, câu hỏi, phương pháp và điều người đọc kiểm tra được.
+
+## Doanh nghiệp
+
+TODO: Mô hình kinh doanh, mảng doanh thu, vị thế ngành. Không suy đoán khi thiếu dữ liệu.
+
+## Số liệu
+
+<StatementTable
+  n={1}
+  title="TODO"
+  unit="tỷ đồng"
+  columns={['2025', '2024', '2023']}
+  rows={[
+    { label: 'Doanh thu', values: [0, 0, 0] },
+    { label: 'EBIT', values: [0, 0, 0], kind: 'subtotal' },
+    { label: 'Dòng tiền tự do', values: [0, 0, 0], kind: 'total' },
+  ]}
+/>
+
+TODO: Nguồn cho từng con số.<Footnote id="1">Báo cáo tài chính hợp nhất năm 2025, thuyết minh số …</Footnote>
+
+## Giả định định giá
+
+<Callout kind="assumptions" label="Giả định chính">
+<p>TODO: WACC, tăng trưởng dài hạn, thuế, nợ ròng, số cổ phiếu.</p>
+</Callout>
+
+TODO: Giải thích từng đầu vào và nguồn.
+
+## Kết quả
+
+<ValuationSummary
+  low={0}
+  high={0}
+  currency="VNĐ"
+  method="TODO"
+  asOf={new Date('2026-09-30T00:00:00Z')}
+/>
+
+TODO: Cầu nối từ giá trị doanh nghiệp đến giá trị cổ phiếu.
+
+## Độ nhạy
+
+<RangeChart
+  n={1}
+  title="TODO"
+  description="TODO: mô tả cho trình đọc màn hình."
+  caption="TODO"
+  items={[
+    { label: 'DCF', low: 0, high: 0, marker: 0 },
+  ]}
+  unit="vnd"
+  source="TODO"
+/>
+
+## Điều gì làm thay đổi câu trả lời
+
+TODO: Độ nhạy, phản chứng, rủi ro.
+
+## Giới hạn
+
+TODO: Điều bài viết không làm, dữ liệu còn thiếu.
+
+<Callout kind="warning" label="Không phải khuyến nghị">
+<p>Bài viết chỉ mang tính giáo dục và không phải lời khuyên mua bán.</p>
+</Callout>

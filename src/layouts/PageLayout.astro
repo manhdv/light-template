@@ -1,0 +1,23 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  noindex?: boolean;
+}
+
+const { title, description, eyebrow, noindex = false } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex={noindex}>
+  <div class="page-header">
+    {eyebrow && <p class="label">{eyebrow}</p>}
+    <h1>{title}</h1>
+    <p class="page-header__description">{description}</p>
+  </div>
+  <div class="prose">
+    <slot />
+  </div>
+</BaseLayout>

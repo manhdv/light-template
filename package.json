@@ -1,0 +1,46 @@
+{
+  "name": "light-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mẫu website tĩnh bằng Astro cho các trang phân tích tài chính.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && pagefind --site dist && node scripts/check-budget.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:budget": "node scripts/check-budget.mjs",
+    "og": "node scripts/make-og.mjs",
+    "new-post": "node scripts/new-post.mjs",
+    "check:post": "node scripts/check-post.mjs",
+    "verify:post": "node scripts/verify-post.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "d3-array": "^3.2.5",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "katex": "^0.19.1",
+    "pagefind": "^1.6.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/d3-array": "^3.2.1",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.1.7",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
+  }
+}

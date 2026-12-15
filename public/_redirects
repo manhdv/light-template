@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects. Astro uses directory-style URLs with trailing
+# slashes; Cloudflare Pages resolves /path/ to /path/index.html automatically.
+
+/feed /rss.xml 301
+/feed.xml /rss.xml 301
+/index.html / 301

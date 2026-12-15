@@ -1,0 +1,182 @@
+---
+import { scaleBand, scaleLinear } from 'd3-scale';
+import ChartFrame from './ChartFrame.astro';
+import { CHART, formatChartNumber, formatChartValue, domainMax } from '../../lib/chart';
+
+interface Series {
+  name: string;
+  values: number[];
+  color?: 1 | 2 | 3 | 4 | 5;
+}
+
+interface Props {
+  n: number;
+  title: string;
+  description: string;
+  caption: string;
+  labels: string[];
+  series: Series[];
+  stacked?: boolean;
+  unit?: 'number' | 'vnd' | 'percent';
+  source?: string;
+}
+
+const {
+  n,
+  title,
+  description,
+  caption,
+  labels,
+  series,
+  stacked = false,
+  unit = 'number',
+  source,
+} = Astro.props;
+
+for (const item of series) {
+  if (item.values.length !== labels.length) {
+    throw new Error(
+      `BarChart "${title}": series "${item.name}" has ${item.values.length} values for ${labels.length} labels.`,
+    );
+  }
+}
+
+const { width, height, margin } = CHART;
+const colorFor = (item: Series, index: number): 1 | 2 | 3 | 4 | 5 =>
+  item.color ?? (((index % 5) + 1) as 1 | 2 | 3 | 4 | 5);
+
+const totals = labels.map((_, index) =>
+  stacked
+    ? series.reduce((sum, item) => sum + (item.values[index] ?? 0), 0)
+    : Math.max(...series.map((item) => item.values[index] ?? 0)),
+);
+const yMax = domainMax(totals);
+
+const x = scaleBand<string>()
+  .domain(labels)
+  .range([margin.left, width - margin.right])
+  .padding(0.28);
+const inner = scaleBand<string>()
+  .domain(series.map((item) => item.name))
+  .range([0, x.bandwidth()])
+  .padding(0.12);
+const y = scaleLinear()
+  .domain([0, yMax])
+  .range([height - margin.bottom, margin.top])
+  .nice();
+const ticks = y.ticks(4);
+
+const dataRows = labels.map((label, index) => [
+  label,
+  ...series.map((item) => formatChartValue(item.values[index] ?? 0, unit)),
+]);
+---
+
+<ChartFrame
+  n={n}
+  title={title}
+  description={description}
+  caption={caption}
+  source={source}
+  legend={series.map((item, index) => ({
+    label: item.name,
+    color: colorFor(item, index),
+    block: true,
+  }))}
+  headers={['Kỳ', ...series.map((item) => item.name)]}
+  rows={dataRows}
+>
+  <svg
+    class="chart__svg"
+    viewBox={`0 0 ${width} ${height}`}
+    role="img"
+    aria-labelledby={`chart-${n}-title chart-${n}-desc`}
+  >
+    <title id={`chart-${n}-title`}>{title}</title>
+    <desc id={`chart-${n}-desc`}>{description}</desc>
+
+    <g class="chart__grid">
+      {ticks.map((tick) => (
+        <g>
+          <line x1={margin.left} x2={width - margin.right} y1={y(tick)} y2={y(tick)} />
+          <text x={margin.left - 6} y={y(tick) + 4} text-anchor="end">
+            {formatChartNumber(tick, unit)}
+          </text>
+        </g>
+      ))}
+    </g>
+
+    <defs>
+      {series.map((item, index) => (
+        <pattern
+          id={`bar-${n}-${index}`}
+          width="5"
+          height="5"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="5" height="5" fill={`var(--chart-${colorFor(item, index)})`} />
+          <line x1="0" y1="0" x2="0" y2="5" stroke="var(--paper)" stroke-width="1.3" />
+        </pattern>
+      ))}
+    </defs>
+
+    <line
+      class="chart__axis"
+      x1={margin.left}
+      x2={width - margin.right}
+      y1={height - margin.bottom}
+      y2={height - margin.bottom}
+    />
+
+    {labels.map((label, labelIndex) => {
+      let cumulative = 0;
+      const groupX = x(label) ?? 0;
+      return (
+        <g>
+          {series.map((item, seriesIndex) => {
+            const value = item.values[labelIndex] ?? 0;
+            const color = colorFor(item, seriesIndex);
+            const barX = stacked ? groupX : groupX + (inner(item.name) ?? 0);
+            const barWidth = stacked ? x.bandwidth() : inner.bandwidth();
+            if (stacked) {
+              const from = y(cumulative);
+              cumulative += value;
+              const to = y(cumulative);
+              return (
+                <rect
+                  class={`chart__series-${color}`}
+                  x={barX}
+                  y={to}
+                  width={barWidth}
+                  height={Math.max(0.5, from - to)}
+                  style={seriesIndex === 0 ? undefined : `fill: url(#bar-${n}-${seriesIndex})`}
+                />
+              );
+            }
+            return (
+              <rect
+                class={`chart__series-${color}`}
+                x={barX}
+                y={y(value)}
+                width={barWidth}
+                height={Math.max(0.5, y(0) - y(value))}
+                style={seriesIndex === 0 ? undefined : `fill: url(#bar-${n}-${seriesIndex})`}
+              />
+            );
+          })}
+        </g>
+      );
+    })}
+
+    {labels.map((label) => {
+      const px = x(label);
+      if (px === undefined) return null;
+      return (
+        <text x={px + x.bandwidth() / 2} y={height - margin.bottom + 16} text-anchor="middle">
+          {label}
+        </text>
+      );
+    })}
+  </svg>
+</ChartFrame>

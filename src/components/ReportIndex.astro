@@ -1,0 +1,43 @@
+---
+import { CATEGORY_META } from '../site.config';
+import { formatDate } from '../lib/format';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  startIndex?: number;
+  caption?: string;
+}
+
+const { posts, startIndex = 0, caption } = Astro.props;
+---
+
+<table class="report-index">
+  {caption && <caption>{caption}</caption>}
+  <thead>
+    <tr>
+      <th scope="col">STT</th>
+      <th scope="col">Tiêu đề</th>
+      <th scope="col">Danh mục</th>
+      <th scope="col">Mã CK</th>
+      <th scope="col" class="col-date">Ngày</th>
+    </tr>
+  </thead>
+  <tbody>
+    {posts.map((post, index) => (
+      <tr>
+        <td class="col-no">{String(startIndex + index + 1).padStart(2, '0')}</td>
+        <td class="col-title">
+          <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+        </td>
+        <td class="col-cat">{CATEGORY_META[post.data.category].label}</td>
+        <td class="col-ticker">{post.data.ticker ?? '—'}</td>
+        <td class="col-date">
+          <time datetime={post.data.pubDate.toISOString()}>
+            {formatDate(post.data.pubDate)}
+          </time>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

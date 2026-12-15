@@ -1,0 +1,161 @@
+---
+import { scaleBand, scaleLinear } from 'd3-scale';
+import ChartFrame from './ChartFrame.astro';
+import { CHART, formatChartValue } from '../../lib/chart';
+
+interface Item {
+  label: string;
+  value: number;
+  kind?: 'total' | 'delta';
+}
+
+interface Props {
+  n: number;
+  title: string;
+  description: string;
+  caption: string;
+  items: Item[];
+  unit?: 'number' | 'vnd' | 'percent';
+  source?: string;
+}
+
+const { n, title, description, caption, items, unit = 'vnd', source } = Astro.props;
+
+const { width, height, margin } = CHART;
+
+let running = 0;
+const bars = items.map((item) => {
+  const isTotal = item.kind === 'total';
+  const start = isTotal ? 0 : running;
+  const end = isTotal ? item.value : running + item.value;
+  running = end;
+  return {
+    ...item,
+    isTotal,
+    start,
+    end,
+    direction: item.value < 0 ? 'neg' : 'pos',
+  };
+});
+
+const values = bars.flatMap((bar) => [bar.start, bar.end, 0]);
+const domainMin = Math.min(...values, 0);
+const domainMax = Math.max(...values, 1);
+const pad = (domainMax - domainMin) * 0.08 || 1;
+
+const x = scaleBand<string>()
+  .domain(items.map((item) => item.label))
+  .range([margin.left, width - margin.right])
+  .padding(0.32);
+const y = scaleLinear()
+  .domain([domainMin - (domainMin < 0 ? pad : 0), domainMax + pad])
+  .range([height - margin.bottom, margin.top])
+  .nice();
+
+const ticks = y.ticks(4);
+const baseline = y(0);
+
+let total = 0;
+const dataRows = items.map((item) => {
+  total += item.value;
+  return [
+    item.label,
+    item.kind === 'total' ? formatChartValue(item.value, unit) : `${item.value > 0 ? '+' : ''}${formatChartValue(item.value, unit)}`,
+    formatChartValue(total, unit),
+  ];
+});
+---
+
+<ChartFrame
+  n={n}
+  title={title}
+  description={description}
+  caption={caption}
+  source={source}
+  legend={[
+    { label: 'Tăng', tone: 'pos', block: true },
+    { label: 'Giảm', tone: 'neg', block: true },
+    { label: 'Tổng', tone: 'ink', block: true },
+  ]}
+  headers={['Khoản mục', 'Thay đổi', 'Lũy kế']}
+  rows={dataRows}
+>
+  <svg
+    class="chart__svg"
+    viewBox={`0 0 ${width} ${height}`}
+    role="img"
+    aria-labelledby={`chart-${n}-title chart-${n}-desc`}
+  >
+    <title id={`chart-${n}-title`}>{title}</title>
+    <desc id={`chart-${n}-desc`}>{description}</desc>
+
+    <g class="chart__grid">
+      {ticks.map((tick) => (
+        <g>
+          <line x1={margin.left} x2={width - margin.right} y1={y(tick)} y2={y(tick)} />
+          <text x={margin.left - 6} y={y(tick) + 4} text-anchor="end">
+            {formatChartValue(tick, unit)}
+          </text>
+        </g>
+      ))}
+    </g>
+
+    <line
+      class="chart__axis"
+      x1={margin.left}
+      x2={width - margin.right}
+      y1={baseline}
+      y2={baseline}
+    />
+
+    {bars.map((bar, index) => {
+      const barX = x(bar.label) ?? 0;
+      const barWidth = x.bandwidth();
+      const top = Math.min(y(bar.start), y(bar.end));
+      const barHeight = Math.max(0.5, Math.abs(y(bar.start) - y(bar.end)));
+      const next = bars[index + 1];
+      const nextX = next ? x(next.label) : undefined;
+      return (
+        <g>
+          {nextX !== undefined && (
+            <line
+              x1={barX + barWidth}
+              x2={nextX}
+              y1={y(bar.end)}
+              y2={y(bar.end)}
+              stroke="var(--ink-muted)"
+              stroke-width="0.5"
+              stroke-dasharray="2 2"
+            />
+          )}
+          <rect
+            class:list={[
+              bar.isTotal ? 'chart__bar--total' : bar.direction === 'neg' ? 'chart__bar--neg' : 'chart__bar--pos',
+            ]}
+            x={barX}
+            y={top}
+            width={barWidth}
+            height={barHeight}
+          />
+          <text
+            x={barX + barWidth / 2}
+            y={bar.direction === 'neg' && !bar.isTotal ? top + barHeight + 12 : top - 5}
+            text-anchor="middle"
+          >
+            {bar.isTotal ? formatChartValue(bar.value, unit) : `${bar.value > 0 ? '+' : ''}${formatChartValue(bar.value, unit)}`}
+          </text>
+        </g>
+      );
+    })}
+
+    {items.map((item) => {
+      const px = x(item.label);
+      if (px === undefined) return null;
+      return (
+        <text x={px + x.bandwidth() / 2} y={height - margin.bottom + 16} text-anchor="middle">
+          {item.label}
+        </text>
+      );
+    })}
+  </svg>
+</ChartFrame>

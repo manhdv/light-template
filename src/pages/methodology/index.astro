@@ -1,0 +1,72 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  eyebrow="Phương pháp"
+  title="Phương pháp"
+  description="Dữ liệu đến từ đâu, giả định được nêu thế nào và khi nào bài phân tích được cập nhật."
+>
+  <h2>Nguồn dữ liệu</h2>
+  <p>
+    Phân tích doanh nghiệp bắt đầu từ nguồn gốc: báo cáo tài chính năm đã kiểm toán, báo cáo tài
+    chính bán niên đã soát xét, báo cáo thường niên, và các công bố thông tin của doanh nghiệp
+    niêm yết trên HOSE, HNX hoặc UPCoM. Khi bài viết dựa vào thuyết trình doanh nghiệp, biên bản
+    họp, hoặc bộ dữ liệu ngành, nguồn được nêu trong bài hoặc phần ghi chú.
+  </p>
+  <p>
+    Ngày dữ liệu thị trường và ngày định giá được ghi là <em>Dữ liệu tính đến</em> trên mỗi bài
+    phân tích doanh nghiệp. Một con số không có ngày sẽ không được sử dụng. Mọi giá trị được giữ
+    bằng đồng Việt Nam (VNĐ); nếu nguồn báo cáo bằng ngoại tệ, tỷ giá và ngày quy đổi được ghi rõ.
+  </p>
+
+  <h2>Cách nêu giả định</h2>
+  <ul>
+    <li>
+      <strong>Lãi suất chiết khấu.</strong> Được xây từ lợi suất trái phiếu chính phủ, phần bù rủi
+      ro vốn cổ phần và ước lượng beta. Các đầu vào và kết quả được hiển thị trong bài.
+    </li>
+    <li>
+      <strong>Tăng trưởng.</strong> Tăng trưởng dự phóng gắn với động lực doanh thu hoặc từng mảng
+      kinh doanh, không dùng một tỷ lệ chung cho toàn doanh nghiệp. Tăng trưởng dài hạn được giữ
+      ở mức không vượt tăng trưởng danh nghĩa dài hạn của nền kinh tế.
+    </li>
+    <li>
+      <strong>Biên lợi nhuận và tái đầu tư.</strong> Đường biên được nêu riêng khỏi doanh thu, và
+      phần tái đầu tư được gắn với lợi nhuận trên vốn tăng thêm khi dữ liệu cho phép.
+    </li>
+    <li>
+      <strong>Độ nhạy.</strong> Mỗi định giá có một vùng, không chỉ một điểm. Khi hữu ích, hai đầu
+      vào được thay đổi cùng lúc và kết quả được trình bày bằng bảng hoặc biểu đồ.
+    </li>
+  </ul>
+
+  <h2>Điều phân tích không làm</h2>
+  <p>
+    Không xếp hạng mua, bán hay nắm giữ. Không giá mục tiêu được trình bày như dự báo. Không quảng
+    bá có trả phí cho bất kỳ chứng khoán nào. Một vùng định giá mô tả điều các giả định hàm ý, không
+    phải dự báo giá cổ phiếu sẽ đi về đâu.
+  </p>
+
+  <h2>Cập nhật và đính chính</h2>
+  <p>
+    Bài viết hiển thị ngày công bố và, khi cần, ngày <em>Cập nhật lần cuối</em> cùng ngày{' '}
+    <em>Dữ liệu tính đến</em>. Bài được cập nhật khi có báo cáo tài chính mới làm thay đổi đầu vào
+    quan trọng, khi phát hiện lỗi, hoặc khi cần làm rõ một ghi chú phương pháp. Đính chính được mô
+    tả trong bài thay vì lặng lẽ thay số.
+  </p>
+
+  <h2>Giới hạn</h2>
+  <p>
+    Mô hình là sự đơn giản hóa. Báo cáo tài chính có thể có lỗi và được điều chỉnh lại; ước tính
+    chứa đựng phán đoán. Thay đổi nhỏ ở lãi suất chiết khấu hoặc tăng trưởng dài hạn có thể làm
+    vùng định giá dịch chuyển đáng kể. Mục đích của việc công bố giả định là làm những độ nhạy này
+    hiện ra, không phải xóa bỏ chúng.
+  </p>
+
+  <h2>Công cụ và khả năng tái lập</h2>
+  <p>
+    Khi bài viết có mô hình hoặc tập dữ liệu, tệp tải về được liên kết ở cuối bài và phép tính được
+    mô tả đủ chi tiết để tái lập. Tệp mẫu dùng doanh nghiệp hư cấu và được ghi nhãn rõ ràng.
+  </p>
+</PageLayout>

@@ -1,0 +1,153 @@
+---
+import { scaleLinear, scalePoint } from 'd3-scale';
+import { line, curveMonotoneX } from 'd3-shape';
+import ChartFrame from './ChartFrame.astro';
+import {
+  CHART,
+  formatChartNumber,
+  formatChartValue,
+  domainMax,
+} from '../../lib/chart';
+
+interface Series {
+  name: string;
+  values: number[];
+  color?: 1 | 2 | 3 | 4 | 5;
+  dash?: boolean;
+}
+
+interface Props {
+  n: number;
+  title: string;
+  description: string;
+  caption: string;
+  labels: string[];
+  series: Series[];
+  unit?: 'number' | 'vnd' | 'percent';
+  source?: string;
+}
+
+const { n, title, description, caption, labels, series, unit = 'number', source } = Astro.props;
+
+for (const item of series) {
+  if (item.values.length !== labels.length) {
+    throw new Error(
+      `LineChart "${title}": series "${item.name}" has ${item.values.length} values for ${labels.length} labels.`,
+    );
+  }
+}
+
+const { width, height, margin } = CHART;
+const yMax = domainMax(series.flatMap((item) => item.values));
+const x = scalePoint<string>()
+  .domain(labels)
+  .range([margin.left, width - margin.right])
+  .padding(0.15);
+const y = scaleLinear()
+  .domain([0, yMax])
+  .range([height - margin.bottom, margin.top])
+  .nice();
+
+const ticks = y.ticks(4);
+const seriesColor = (item: Series, index: number) => item.color ?? (((index % 5) + 1) as 1 | 2 | 3 | 4 | 5);
+
+const dataRows = labels.map((label, index) => [
+  label,
+  ...series.map((item) => formatChartValue(item.values[index] ?? 0, unit)),
+]);
+---
+
+<ChartFrame
+  n={n}
+  title={title}
+  description={description}
+  caption={caption}
+  source={source}
+  legend={series.map((item, index) => ({
+    label: item.name,
+    color: seriesColor(item, index),
+    dash: item.dash,
+  }))}
+  headers={['Kỳ', ...series.map((item) => item.name)]}
+  rows={dataRows}
+>
+  <svg
+    class="chart__svg"
+    viewBox={`0 0 ${width} ${height}`}
+    role="img"
+    aria-labelledby={`chart-${n}-title chart-${n}-desc`}
+  >
+    <title id={`chart-${n}-title`}>{title}</title>
+    <desc id={`chart-${n}-desc`}>{description}</desc>
+
+    <g class="chart__grid">
+      {ticks.map((tick) => (
+        <g>
+          <line
+            x1={margin.left}
+            x2={width - margin.right}
+            y1={y(tick)}
+            y2={y(tick)}
+          />
+          <text x={margin.left - 6} y={y(tick) + 4} text-anchor="end">
+            {formatChartNumber(tick, unit)}
+          </text>
+        </g>
+      ))}
+    </g>
+
+    <line
+      class="chart__axis"
+      x1={margin.left}
+      x2={width - margin.right}
+      y1={height - margin.bottom}
+      y2={height - margin.bottom}
+    />
+
+    {series.map((item, index) => {
+      const points = labels
+        .map((label, pointIndex) => {
+          const px = x(label);
+          return px === undefined ? null : [px, y(item.values[pointIndex] ?? 0)] as [number, number];
+        })
+        .filter((point): point is [number, number] => point !== null);
+      const path = line<[number, number]>()
+        .x((point) => point[0])
+        .y((point) => point[1])
+        .curve(curveMonotoneX)(points);
+      const color = seriesColor(item, index);
+      return (
+        <g>
+          <path
+            d={path ?? ''}
+            fill="none"
+            stroke-width="2"
+            class={`chart__series-${color}`}
+            stroke-dasharray={item.dash ? '5 3' : undefined}
+          />
+          {points.map((point) => (
+            <circle
+              cx={point[0]}
+              cy={point[1]}
+              r="1.9"
+              class={`chart__series-${color}`}
+              stroke="var(--paper)"
+              stroke-width="0.75"
+            />
+          ))}
+        </g>
+      );
+    })}
+
+    {labels.map((label) => {
+      const px = x(label);
+      if (px === undefined) return null;
+      return (
+        <text x={px} y={height - margin.bottom + 16} text-anchor="middle">
+          {label}
+        </text>
+      );
+    })}
+
+  </svg>
+</ChartFrame>

@@ -1,0 +1,24 @@
+---
+import { getFootnotes } from '../lib/footnotes';
+
+const notes = getFootnotes(Astro.url.pathname);
+---
+
+{notes.length > 0 && (
+  <aside class="footnotes" aria-label="Chú thích">
+    <p class="footnotes__title label">Ghi chú</p>
+    <ol>
+      {notes.map((note) => (
+        <li id={`fn-${note.id}`}>
+          <span set:html={note.html} />
+          {' '}
+          <a
+            class="footnotes__back"
+            href={`#fnref-${note.id}`}
+            aria-label={`Quay lại chú thích ${note.id}`}
+          >↑</a>
+        </li>
+      ))}
+    </ol>
+  </aside>
+)}

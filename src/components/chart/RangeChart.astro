@@ -1,0 +1,128 @@
+---
+import { scaleBand, scaleLinear } from 'd3-scale';
+import ChartFrame from './ChartFrame.astro';
+import { CHART, formatChartNumber, formatChartValue } from '../../lib/chart';
+
+interface Item {
+  label: string;
+  low: number;
+  high: number;
+  marker?: number;
+}
+
+interface Props {
+  n: number;
+  title: string;
+  description: string;
+  caption: string;
+  items: Item[];
+  unit?: 'number' | 'vnd' | 'percent';
+  source?: string;
+}
+
+const { n, title, description, caption, items, unit = 'vnd', source } = Astro.props;
+
+const { width, height, margin } = CHART;
+
+const lows = items.map((item) => item.low);
+const highs = items.map((item) => item.high);
+const domainLow = Math.min(...lows);
+const domainHigh = Math.max(...highs);
+const pad = (domainHigh - domainLow) * 0.15 || 1;
+
+const x = scaleLinear()
+  .domain([domainLow - pad, domainHigh + pad])
+  .range([margin.left, width - margin.right])
+  .nice();
+const y = scaleBand<string>()
+  .domain(items.map((item) => item.label))
+  .range([margin.top + 4, height - margin.bottom - 6])
+  .padding(0.34);
+
+const ticks = x.ticks(4);
+const barHeight = Math.min(18, y.bandwidth());
+
+const dataRows = items.map((item) => [
+  item.label,
+  formatChartValue(item.low, unit),
+  formatChartValue(item.high, unit),
+  item.marker === undefined ? '—' : formatChartValue(item.marker, unit),
+]);
+---
+
+<ChartFrame
+  n={n}
+  title={title}
+  description={description}
+  caption={caption}
+  source={source}
+  headers={['Phương pháp', 'Thấp', 'Cao', 'Cơ sở']}
+  rows={dataRows}
+>
+  <svg
+    class="chart__svg"
+    viewBox={`0 0 ${width} ${height}`}
+    role="img"
+    aria-labelledby={`chart-${n}-title chart-${n}-desc`}
+  >
+    <title id={`chart-${n}-title`}>{title}</title>
+    <desc id={`chart-${n}-desc`}>{description}</desc>
+
+    <g class="chart__grid">
+      {ticks.map((tick) => (
+        <g>
+          <line
+            x1={x(tick)}
+            x2={x(tick)}
+            y1={margin.top}
+            y2={height - margin.bottom}
+          />
+          <text x={x(tick)} y={height - margin.bottom + 16} text-anchor="middle">
+            {formatChartNumber(tick, unit)}
+          </text>
+        </g>
+      ))}
+    </g>
+
+    {items.map((item, index) => {
+      const rowY = y(item.label) ?? 0;
+      const barY = rowY + (y.bandwidth() - barHeight) / 2;
+      const color = ((index % 5) + 1) as 1 | 2 | 3 | 4 | 5;
+      return (
+        <g>
+          <rect
+            class={`chart__series-${color}`}
+            x={x(item.low)}
+            y={barY}
+            width={Math.max(1, x(item.high) - x(item.low))}
+            height={barHeight}
+          />
+          {item.marker !== undefined && (
+            <line
+              x1={x(item.marker)}
+              x2={x(item.marker)}
+              y1={barY - 3}
+              y2={barY + barHeight + 3}
+              stroke="var(--ink)"
+              stroke-width="1.4"
+            />
+          )}
+          <text
+            x={margin.left - 6}
+            y={rowY + y.bandwidth() / 2 + 4}
+            text-anchor="end"
+            class="chart__label"
+          >
+            {item.label}
+          </text>
+          <text x={x(item.low) - 3} y={barY - 4} text-anchor="end">
+            {formatChartNumber(item.low, unit)}
+          </text>
+          <text x={x(item.high) + 3} y={barY - 4} text-anchor="start">
+            {formatChartNumber(item.high, unit)}
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+</ChartFrame>

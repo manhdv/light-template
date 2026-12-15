@@ -1,0 +1,155 @@
+---
+/**
+ * Internal style guide. Available in `astro dev`, and in production builds only
+ * with PUBLIC_STYLEGUIDE=true. `noindex` and excluded from the sitemap.
+ */
+import BaseLayout from './layouts/BaseLayout.astro';
+import { CATEGORY_META, SITE } from './site.config';
+
+const tokens = [
+  ['paper', '--paper'],
+  ['surface', '--surface'],
+  ['ink', '--ink'],
+  ['ink-muted', '--ink-muted'],
+  ['rule', '--rule'],
+  ['accent', '--accent'],
+  ['pos', '--pos'],
+  ['neg', '--neg'],
+  ['code-bg', '--code-bg'],
+  ['mark', '--mark'],
+  ['chart-1', '--chart-1'],
+  ['chart-2', '--chart-2'],
+  ['chart-3', '--chart-3'],
+  ['chart-4', '--chart-4'],
+  ['chart-5', '--chart-5'],
+];
+---
+
+<BaseLayout
+  title={`Style guide — ${SITE.name}`}
+  description={`Tài liệu tham chiếu hệ thống thiết kế nội bộ của ${SITE.name}.`}
+  noindex
+>
+  <div class="page-header">
+    <p class="label">Nội bộ</p>
+    <h1>Hướng dẫn thiết kế</h1>
+    <p class="page-header__description">
+      Token, kiểu chữ và các thành phần trình bày. Trang này không được lập chỉ mục và chỉ được dựng khi <code>PUBLIC_STYLEGUIDE=true</code>.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2>Kiểu chữ</h2>
+    <p>
+      Văn bản dùng Source Serif 4 17px, giãn dòng 1,65. Độ dài dòng tối đa 68 ký tự. Số trong bảng và biểu đồ dùng chữ số tabular.
+    </p>
+    <h1>Tiêu đề cấp một</h1>
+    <h2>Tiêu đề cấp hai</h2>
+    <h3>Tiêu đề cấp ba</h3>
+    <h4>Tiêu đề cấp bốn</h4>
+    <p>
+      Một đoạn văn có <a href="/about/">link</a>, <strong>chữ đậm</strong>,
+      <em>chữ nghiêng</em>, <code>mã nội dòng</code>, và một chỉ dẫn trên dòng.<sup>1</sup>
+    </p>
+    <ul>
+      <li>Mục thứ nhất</li>
+      <li>Mục thứ hai có <a href="/posts/">link</a></li>
+    </ul>
+    <blockquote>
+      <p>“Một giả định bạn không thể nói ra là một giả định bạn không thể bảo vệ.”</p>
+    </blockquote>
+    <pre><code>const giaTri = dongTien / (laiSuatChietKhau - tangTruong);</code></pre>
+
+    <h2>Bảng báo cáo</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Bảng 1. Báo cáo kết quả kinh doanh minh họa (tỷ đồng)</caption>
+        <thead>
+          <tr><th scope="col">Chỉ tiêu</th><th scope="col">FY 2025</th><th scope="col">FY 2024</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Doanh thu</td><td>1.240</td><td>1.105</td></tr>
+          <tr><td>Lợi nhuận hoạt động</td><td>212</td><td>(48)</td></tr>
+          <tr><td><strong>Dòng tiền tự do</strong></td><td><strong>168</strong></td><td><strong>91</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Khối ghi chú</h2>
+    <div class="callout callout--assumptions">
+      <p class="callout__label">Giả định</p>
+      <p>Lãi suất chiết khấu 9,0%, tăng trưởng dài hạn 2,5%, không mua lại cổ phiếu. Xem ghi chú 3.</p>
+    </div>
+    <div class="callout callout--note">
+      <p class="callout__label">Ghi chú</p>
+      <p>Năm tài chính kết thúc vào ngày 31 tháng 12.</p>
+    </div>
+    <div class="callout callout--warning">
+      <p class="callout__label">Cảnh báo</p>
+      <p>Chỉ là dữ liệu mẫu. Không dựa vào những con số này.</p>
+    </div>
+
+    <h2>Nút và biểu mẫu</h2>
+    <p>
+      <a class="button" href="/posts/">Hành động chính</a>
+      <a class="button button--ghost" href="/tags/">Hành động phụ</a>
+    </p>
+    <p><label class="label" for="sg-email">Email</label><input id="sg-email" type="email" placeholder="ban@vidu.com" /></p>
+
+    <h2>Token</h2>
+    <div class="sg-swatches">
+      {tokens.map(([name, variable]) => (
+        <div class="sg-swatch">
+          <span class="sg-swatch__chip" style={`background: var(${variable})`}></span>
+          <span class="sg-swatch__name">{name}</span>
+          <code>{variable}</code>
+        </div>
+      ))}
+    </div>
+
+    <h2>Danh mục</h2>
+    <div class="category-links">
+      {Object.entries(CATEGORY_META).map(([key, meta]) => (
+        <a href={`/category/${key}/`}>
+          <span class="label">{meta.label}</span>
+          <strong>{meta.description.split(':')[0]}</strong>
+          <span class="desc">{meta.description}</span>
+        </a>
+      ))}
+    </div>
+
+    <h2>Trạng thái trống</h2>
+    <div class="empty-state">
+      <p>Chưa có nội dung.</p>
+      <p><a href="/posts/">Xem kho bài viết</a></p>
+    </div>
+  </div>
+
+  <style>
+    .sg-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-4);
+      margin: var(--space-4) 0;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+    }
+    .sg-swatch {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.2rem 0.6rem;
+      align-items: center;
+    }
+    .sg-swatch__chip {
+      grid-row: span 2;
+      width: 2rem;
+      height: 2rem;
+      border: var(--border);
+      border-radius: var(--radius);
+    }
+    .sg-swatch code {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</BaseLayout>

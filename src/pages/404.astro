@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+---
+
+<BaseLayout
+  title={`Không tìm thấy trang — ${SITE.name}`}
+  description="Trang này không tồn tại. Hãy xem kho bài viết, chủ đề hoặc tìm kiếm."
+  noindex
+>
+  <div class="page-header">
+    <p class="label">404</p>
+    <h1>Không tìm thấy trang</h1>
+    <p class="page-header__description">
+      Trang bạn yêu cầu không có ở đây. Có thể trang đã được di chuyển hoặc liên kết bị sai.
+    </p>
+  </div>
+
+  <div class="prose">
+    <p>Thử một trong các lựa chọn sau:</p>
+    <ul>
+      <li><a href="/posts/">Tất cả bài viết</a> — toàn bộ bài đã công bố</li>
+      <li><a href="/tags/">Chủ đề</a> — xem theo thẻ</li>
+      <li><a href="/search/">Tìm kiếm</a> — tìm kiếm toàn văn</li>
+      <li><a href="/methodology/">Phương pháp</a> — cách thực hiện phân tích</li>
+    </ul>
+    <p><a href="/">Về trang chủ</a>.</p>
+  </div>
+</BaseLayout>

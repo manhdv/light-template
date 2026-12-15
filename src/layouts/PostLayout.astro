@@ -1,0 +1,187 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { Picture } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import TOC from '../components/TOC.astro';
+import TagList from '../components/TagList.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import Callout from '../components/Callout.astro';
+import KeyFigures from '../components/KeyFigures.astro';
+import FootnoteNotes from '../components/FootnoteNotes.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CATEGORY_META, SITE, SAMPLE_LABEL } from '../site.config';
+import { formatDate } from '../lib/format';
+import { resetFootnotes } from '../lib/footnotes';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  entry: Post;
+  headings: MarkdownHeading[];
+  previous?: Post | null;
+  next?: Post | null;
+}
+
+const { entry, headings, previous = null, next = null } = Astro.props;
+const { data } = entry;
+const category = CATEGORY_META[data.category];
+const canonical = new URL(`/posts/${entry.id}/`, SITE.url).href;
+const ogImage = new URL(SITE.ogImage, SITE.url).href;
+
+// Notes are collected while the post body renders below.
+resetFootnotes(Astro.url.pathname);
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.pubDate.toISOString(),
+  dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
+  author: { '@type': 'Organization', name: SITE.author },
+  publisher: { '@type': 'Organization', name: SITE.author },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  image: [ogImage],
+  articleSection: category.label,
+  inLanguage: SITE.locale,
+  ...(data.tags.length > 0 ? { keywords: data.tags.join(', ') } : {}),
+};
+---
+
+<BaseLayout
+  title={`${data.title} — ${SITE.name}`}
+  description={data.description}
+  canonical={canonical}
+  type="article"
+  publishedTime={data.pubDate}
+  modifiedTime={data.updatedDate}
+  math={data.math}
+  jsonLd={articleJsonLd}
+  pagefind={{
+    title: data.title,
+    date: data.pubDate.toISOString().slice(0, 10),
+    ticker: data.ticker,
+  }}
+>
+  <div class="post-shell">
+    <article class="post-article" data-pagefind-body>
+      <header class="post-header" data-pagefind-ignore>
+        <p class="post-kicker">
+          <a href={`/category/${data.category}/`}>{category.label}</a>
+          <span aria-hidden="true">·</span>
+          <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+          {data.ticker && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span class="post-kicker__ticker">
+                {data.exchange ? `${data.exchange}: ` : ''}{data.ticker}
+              </span>
+            </>
+          )}
+        </p>
+
+        <h1 class="post-title">{data.title}</h1>
+        <p class="post-standfirst">{data.description}</p>
+
+        {data.cover && (
+          <figure class="post-cover">
+            <Picture
+              src={data.cover}
+              alt={data.coverAlt ?? ''}
+              widths={[480, 720, 1080, 1440]}
+              sizes="(min-width: 1100px) 720px, 100vw"
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        )}
+
+        {data.keyFigures.length > 0 && <KeyFigures items={data.keyFigures} />}
+
+        <div class="post-meta">
+          {data.dataAsOf && (
+            <span>
+              Dữ liệu tính đến <time datetime={data.dataAsOf.toISOString()}>{formatDate(data.dataAsOf)}</time>
+            </span>
+          )}
+          {data.updatedDate && (
+            <span>
+              Cập nhật lần cuối <time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate)}</time>
+            </span>
+          )}
+          <span>Tác giả: {SITE.author}</span>
+        </div>
+
+        {data.sample && (
+          <Callout kind="warning" label={SAMPLE_LABEL}>
+            <p>
+              Công ty và mọi số liệu trên trang này là hư cấu, được tạo ra để minh họa cách
+              trình bày. Không được dùng cho bất kỳ quyết định đầu tư nào.
+            </p>
+          </Callout>
+        )}
+      </header>
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <footer class="post-footer" data-pagefind-ignore>
+        <NewsletterForm />
+
+        {data.tags.length > 0 && (
+          <div class="post-tags">
+            <span class="label">Chủ đề</span>
+            <TagList tags={data.tags} label="Chủ đề của bài viết" />
+          </div>
+        )}
+
+        {(previous || next) && (
+          <nav class="post-nav" aria-label="Các bài khác">
+            {previous ? (
+              <a href={`/posts/${previous.id}/`} rel="prev" class="post-nav__prev">
+                <span class="label">Bài trước</span>
+                <strong>{previous.data.title}</strong>
+              </a>
+            ) : (
+              <span></span>
+            )}
+            {next ? (
+              <a href={`/posts/${next.id}/`} rel="next" class="post-nav__next">
+                <span class="label">Bài sau</span>
+                <strong>{next.data.title}</strong>
+              </a>
+            ) : (
+              <span></span>
+            )}
+          </nav>
+        )}
+
+        {data.category === 'phan-tich-co-phieu' && (
+          <p class="post-disclaimer">
+            Chỉ mang tính giáo dục. Đây không phải lời khuyên đầu tư, lời chào mua, hay khuyến
+            nghị mua bán bất kỳ chứng khoán nào. Giá trị định giá dựa trên các giả định có thể
+            sai. Xem <a href="/disclaimer/">toàn bộ miễn trừ trách nhiệm</a>.
+          </p>
+        )}
+      </footer>
+    </article>
+
+    <div class="sr-only" aria-hidden="true">
+      <span data-pagefind-meta="title">{data.title}</span>
+      <span data-pagefind-meta="date">{data.pubDate.toISOString().slice(0, 10)}</span>
+      {data.ticker && <span data-pagefind-meta="ticker">{data.ticker}</span>}
+      <span data-pagefind-filter="category">{data.category}</span>
+      {data.tags.map((tag) => (
+        <span data-pagefind-filter="tag">{tag}</span>
+      ))}
+    </div>
+
+    <aside class="post-aside">
+      <TOC headings={headings} />
+      <FootnoteNotes />
+      <AdSlot placement="sidebar" />
+    </aside>
+  </div>
+</BaseLayout>

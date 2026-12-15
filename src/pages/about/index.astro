@@ -1,0 +1,64 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import { SITE } from '../../site.config';
+---
+
+<PageLayout
+  eyebrow="Giới thiệu"
+  title={`Về ${SITE.name}`}
+  description="Một trang mẫu cho phân tích tài chính độc lập, chỉ mang tính giáo dục. Mỗi con số đi kèm nguồn, ngày dữ liệu và giả định phía sau."
+>
+  <p>
+    {SITE.name} là một trang mẫu định giá độc lập, ẩn danh, dành cho cổ phiếu Việt Nam. Trang công bố các
+    bài phân tích doanh nghiệp niêm yết trên HOSE, HNX và UPCoM, cùng những phương pháp phía sau
+    con số: chiết khấu dòng tiền, chiết khấu cổ tức, thu nhập thặng dư và các điều chỉnh kế toán
+    nối báo cáo tài chính với giá trị doanh nghiệp.
+  </p>
+  <p>
+    Mục tiêu không phải dự đoán giá cổ phiếu. Mục tiêu là làm cho các giả định đủ rõ để người đọc
+    có thể kiểm tra mô hình, phản biện một con số và thấy đầu vào nào làm thay đổi câu trả lời.
+    Trang được viết và duy trì dưới tên {SITE.name}; không quản lý tiền, không bán báo cáo và không nhận
+    thù lao cho việc đưa tin.
+  </p>
+
+  <h2>Trang này làm gì</h2>
+  <p>
+    {SITE.name} công bố ba loại nội dung: phân tích định giá doanh nghiệp dựa trên báo cáo tài chính và
+    công bố thông tin; giải thích phương pháp định giá bằng con số cụ thể; và ghi chú về cách đọc
+    báo cáo tài chính đủ kỹ để tìm ra những giả định làm thay đổi giá trị.
+  </p>
+  <p>
+    Mỗi mô hình nêu rõ lãi suất chiết khấu, giả định tăng trưởng và ngày dữ liệu. Khi một con số
+    là ước tính thay vì số liệu đã công bố, bài viết nói rõ. Không có nội dung nào trên trang là
+    xếp hạng, giá mục tiêu hay khuyến nghị mua bán.
+  </p>
+
+  <h2>Vì sao ẩn danh</h2>
+  <p>
+    Tác giả viết dưới tên trang. Lập luận nên đứng trên mô hình và bằng chứng, không dựa vào lý
+    lịch cá nhân. Không dùng tên riêng ở bất kỳ đâu trên trang; nếu có vị thế nắm giữ, thông tin
+    sẽ được công bố ngay trong bài liên quan.
+  </p>
+
+  <h2>Đính chính</h2>
+  <p>
+    Các đính chính quan trọng được ghi ở ngày <em>Cập nhật lần cuối</em> của bài. Nếu bạn phát hiện
+    lỗi trong mô hình hoặc nguồn dữ liệu, hãy gửi đường dẫn bài viết và nội dung đính chính đến{' '}
+    <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+  </p>
+
+  <h2>Nội dung minh họa</h2>
+  <p>
+    Bài mẫu trên trang mô tả Công ty CP Mẫu, một doanh nghiệp hư cấu. Bài được gắn
+    nhãn “Dữ liệu minh họa — công ty hư cấu” và chỉ tồn tại để minh họa cách trình bày. Đây không
+    phải phân tích về bất kỳ doanh nghiệp thật nào.
+  </p>
+
+  <NewsletterForm title="Nhận bài định giá tiếp theo" formId="about-newsletter" compact />
+
+  <p class="data-note">
+    Trang này do {SITE.name} duy trì. Xem <a href="/methodology/">phương pháp</a> và{' '}
+    <a href="/disclaimer/">miễn trừ trách nhiệm</a>.
+  </p>
+</PageLayout>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReportIndex from '../../components/ReportIndex.astro';
+import Pagination from '../../components/Pagination.astro';
+import { SITE } from '../../site.config';
+import { getPublishedPosts, paginate } from '../../lib/posts';
+
+const PER_PAGE = 20;
+const posts = await getPublishedPosts();
+const pages = paginate(posts, PER_PAGE);
+const pagePosts = pages[0] ?? [];
+const total = pages.length;
+---
+
+<BaseLayout
+  title={`Tất cả bài viết — ${SITE.name}`}
+  description={`Toàn bộ bài phân tích định giá, phương pháp và ghi chú báo cáo tài chính trên ${SITE.name}, mới nhất trước.`}
+>
+  <div class="page-header">
+    <p class="label">Kho bài viết</p>
+    <h1>Tất cả bài viết</h1>
+    <p class="page-header__description">
+      {posts.length > 0
+        ? `${posts.length} bài đã công bố, mới nhất trước.`
+        : 'Toàn bộ bài đã công bố, mới nhất trước.'}
+    </p>
+  </div>
+
+  {posts.length > 0 ? (
+    <>
+      <ReportIndex posts={pagePosts} startIndex={0} />
+      {total > 1 && (
+        <Pagination page={1} total={total} base="/posts/" label="Các trang bài viết" />
+      )}
+    </>
+  ) : (
+    <div class="empty-state">
+      <p>Chưa có bài viết nào được công bố.</p>
+      <p>
+        Bài định giá mới sẽ xuất hiện ở đây. Trong lúc chờ, hãy đọc{' '}
+        <a href="/methodology/">phương pháp</a> hoặc xem <a href="/tags/">chủ đề</a>.
+      </p>
+    </div>
+  )}
+</BaseLayout>

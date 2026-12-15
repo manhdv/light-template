@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SITE } from '../../site.config';
+---
+
+<PageLayout
+  eyebrow="Liên hệ"
+  title="Liên hệ"
+  description="Đính chính, câu hỏi về dữ liệu và đề nghị báo chí."
+>
+  <p>
+    Để gửi đính chính, chỉ ra một nguồn dữ liệu bạn cho là sai, hoặc hỏi về một mô hình, hãy viết
+    đến <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Vui lòng kèm đường dẫn bài viết và
+    đoạn văn hoặc hình ảnh cụ thể.
+  </p>
+
+  <h2>Những gì được ưu tiên</h2>
+  <p>
+    Các đính chính có nguồn được ưu tiên. Câu hỏi chung về định giá không được trả lời riêng lẻ,
+    nhưng đôi khi trở thành một ghi chú phương pháp hoặc một bài viết.
+  </p>
+
+  <h2>Những gì không nên gửi</h2>
+  <p>
+    Không gửi yêu cầu tư vấn đầu tư, đề nghị đưa tin có trả phí, hoặc thông tin mật.{' '}
+    {SITE.name} không quản lý tiền và không nhận thù lao cho việc đưa tin.
+  </p>
+
+  <p class="data-note">
+    Yêu cầu về dữ liệu cá nhân dùng cùng địa chỉ trên; xem <a href="/privacy/">chính sách quyền riêng tư</a>.
+  </p>
+</PageLayout>

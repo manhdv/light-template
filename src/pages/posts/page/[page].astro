@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ReportIndex from '../../../components/ReportIndex.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { SITE } from '../../../site.config';
+import { getPublishedPosts, paginate, type Post } from '../../../lib/posts';
+
+interface Props {
+  pagePosts: Post[];
+  page: number;
+  total: number;
+}
+
+const { pagePosts, page, total } = Astro.props;
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const pages = paginate(posts, 20);
+  return pages.slice(1).map((pagePosts, index) => ({
+    params: { page: String(index + 2) },
+    props: { pagePosts, page: index + 2, total: pages.length },
+  }));
+}
+---
+
+<BaseLayout
+  title={`Tất cả bài viết — trang ${page} — ${SITE.name}`}
+  description={`Toàn bộ bài phân tích định giá, phương pháp và ghi chú báo cáo tài chính trên ${SITE.name}, mới nhất trước.`}
+>
+  <div class="page-header">
+    <p class="label">Kho bài viết</p>
+    <h1>Tất cả bài viết</h1>
+    <p class="page-header__description">Trang {page}/{total}, mới nhất trước.</p>
+  </div>
+
+  <ReportIndex posts={pagePosts} startIndex={(page - 1) * 20} />
+  <Pagination page={page} total={total} base="/posts/" label="Các trang bài viết" />
+</BaseLayout>

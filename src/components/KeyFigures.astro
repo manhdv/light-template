@@ -1,0 +1,39 @@
+---
+import { parseDelta } from '../lib/format';
+
+interface KeyFigure {
+  label: string;
+  value: string;
+  delta?: string;
+}
+
+interface Props {
+  items: KeyFigure[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <dl class="key-figures">
+    {items.map((item) => {
+      const delta = item.delta ? parseDelta(item.delta) : null;
+      return (
+        <div class="key-figures__item">
+          <dt>{item.label}</dt>
+          <dd>
+            {item.value}
+            {delta && (
+              <span class:list={['key-figures__delta', `delta--${delta.sign}`]}>
+                {delta.sign !== 'flat' && (
+                  <span aria-hidden="true">{delta.sign === 'pos' ? '▲' : '▼'}</span>
+                )}{' '}
+                {delta.text}
+              </span>
+            )}
+          </dd>
+        </div>
+      );
+    })}
+  </dl>
+)}

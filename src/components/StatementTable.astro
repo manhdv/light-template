@@ -1,0 +1,68 @@
+---
+import { formatStatementValue } from '../lib/format';
+
+type RowKind = 'total' | 'subtotal' | 'header';
+
+interface Row {
+  label: string;
+  values: (number | null)[];
+  kind?: RowKind;
+}
+
+interface Props {
+  title?: string;
+  unit?: string;
+  columns: string[];
+  rows: Row[];
+  decimals?: number;
+  n: number;
+  label?: string;
+}
+
+const {
+  title,
+  unit,
+  columns,
+  rows,
+  decimals = 0,
+  n,
+  label = 'Chỉ tiêu',
+} = Astro.props;
+---
+
+<div class="statement-table">
+  <table>
+    <caption>
+      <span class="statement-table__num">Bảng {n}.</span>
+      {title && <span> {title}</span>}
+      {unit && <span class="statement-table__unit">Đơn vị: {unit}</span>}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{label}</th>
+        {columns.map((column) => (
+          <th scope="col">{column}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => {
+        if (row.kind === 'header') {
+          return (
+            <tr class="is-header">
+              <th scope="colgroup" colspan={columns.length + 1}>{row.label}</th>
+            </tr>
+          );
+        }
+        return (
+          <tr class:list={[row.kind === 'total' && 'is-total', row.kind === 'subtotal' && 'is-subtotal']}>
+            <th scope="row">{row.label}</th>
+            {columns.map((_, index) => (
+              <td>{formatStatementValue(row.values[index] ?? null, decimals)}</td>
+            ))}
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

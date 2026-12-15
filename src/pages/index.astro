@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReportIndex from '../components/ReportIndex.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { SITE, CATEGORY_META } from '../site.config';
+import { getActiveCategories, getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const latest = posts.slice(0, 12);
+const categories = getActiveCategories(posts);
+---
+
+<BaseLayout title={`${SITE.name} — ${SITE.tagline}`} description={SITE.description} masthead="home">
+  <h1 class="sr-only">{SITE.name} — {SITE.tagline}</h1>
+
+  <div class="home-intro">
+    <p class="home-intro__lede">
+      <strong>{SITE.name}</strong> công bố các bài định giá cổ phiếu Việt Nam với mô hình, giả định
+      và nguồn dữ liệu ngay trên trang. Không xếp hạng, không giá mục tiêu — chỉ có phép tính và
+      bằng chứng phía sau.
+    </p>
+    <NewsletterForm title="Nhận bài định giá tiếp theo" formId="home-newsletter" compact />
+  </div>
+
+  {latest.length > 0 ? (
+    <section aria-labelledby="latest-heading">
+      <div class="section-head">
+        <h2 id="latest-heading">Bài mới nhất</h2>
+        <a href="/posts/">Tất cả bài viết →</a>
+      </div>
+      <ReportIndex posts={latest} caption="Mới nhất trước" />
+    </section>
+  ) : (
+    <div class="empty-state">
+      <p>Bài phân tích đầu tiên đang được viết.</p>
+      <p>
+        Bắt đầu với <a href="/methodology/">phương pháp</a>, hoặc đọc{' '}
+        <a href="/about/">trang giới thiệu</a>.
+      </p>
+    </div>
+  )}
+
+  {categories.length > 0 && (
+    <section aria-labelledby="categories-heading">
+      <div class="section-head">
+        <h2 id="categories-heading">Xem theo danh mục</h2>
+        <a href="/tags/">Tất cả chủ đề →</a>
+      </div>
+      <div class="category-links">
+        {categories.map((category) => {
+          const count = posts.filter((post) => post.data.category === category).length;
+          return (
+            <a href={`/category/${category}/`}>
+              <span class="label">{CATEGORY_META[category].label} · {count}</span>
+              <strong>{CATEGORY_META[category].blurb}</strong>
+              <span class="desc">{CATEGORY_META[category].description}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+</BaseLayout>

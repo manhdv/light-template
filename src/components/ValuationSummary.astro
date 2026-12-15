@@ -1,0 +1,39 @@
+---
+interface Props {
+  low: number;
+  high: number;
+  currency?: string;
+  method: string;
+  asOf: Date;
+}
+
+const { low, high, currency = 'VNĐ', method, asOf } = Astro.props;
+
+const formatter = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 });
+const money = (value: number) => `${formatter.format(value)} ${currency}`;
+const asOfLabel = new Intl.DateTimeFormat('vi-VN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(asOf);
+---
+
+<section class="valuation-summary" aria-label="Tóm tắt định giá">
+  <div class="valuation-summary__head">
+    <h3>Vùng giá trị nội tại ước tính</h3>
+    <span class="label">{method}</span>
+  </div>
+  <div class="valuation-summary__range">
+    <span class="valuation-summary__low">{money(low)}</span>
+    <span class="valuation-summary__bar" aria-hidden="true">
+      <span class="valuation-summary__span" style="left: 0; right: 0"></span>
+    </span>
+    <span class="valuation-summary__high">{money(high)}</span>
+  </div>
+  <p class="valuation-summary__note">
+    Vùng giá trị nội tại ước tính tại ngày {asOfLabel}. Đây không phải xếp hạng, giá mục tiêu
+    hay khuyến nghị mua bán. Hiển thị một vùng thay vì một con số vì các đầu vào không đủ để
+    chốt một giá trị duy nhất.
+  </p>
+</section>
