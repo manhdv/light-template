@@ -409,7 +409,10 @@ import AdSlot from '../../components/AdSlot.astro';
 - Dùng `placement`, không dùng `slot` (thuộc tính reserved của Astro).
 - Không thêm quảng cáo vào `/about/`, `/contact/`, `/search/`, trang pháp lý, 404, trang thẻ ít hơn
   ba bài hoặc trang noindex.
-- Quảng cáo tắt mặc định; đặt `PUBLIC_ADS_DISABLED=false` mới bật. Khi tắt, component không render markup quảng cáo. Không thêm script AdSense thủ công.
+- Quảng cáo tắt mặc định; đặt `PUBLIC_ADS_DISABLED=false` mới bật. Khi tắt, component không render
+  markup quảng cáo. Không thêm script AdSense thủ công. Khi bật, `BaseLayout` render loader
+  `adsbygoogle.js` và meta `google-adsense-account` trong `<head>`; không chuyển loader sang
+  lazy-load hoặc chèn bằng JavaScript vì AdSense cần thấy mã trong HTML ban đầu để xác minh trang.
 
 ### Không thêm
 

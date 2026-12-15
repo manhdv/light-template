@@ -6,8 +6,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import { SITE } from '../site.config';
 import { getActiveCategories, getPublishedPosts, getNewestUpdate } from '../lib/posts';
-
-const adsEnabled = import.meta.env.PUBLIC_ADS_DISABLED === 'false';
+import { ADS_CLIENT, ADS_READY, ADSENSE_SCRIPT_SRC } from '../lib/ads';
 
 interface Props {
   title: string;
@@ -83,6 +82,13 @@ const websiteJsonLd = {
       modifiedTime={modifiedTime}
       jsonLd={jsonLd ?? (isHome ? websiteJsonLd : undefined)}
     />
+    {ADS_READY && (
+      <>
+        <!-- Static, server-rendered tags: AdSense site verification must not depend on JS. -->
+        <meta name="google-adsense-account" content={ADS_CLIENT} />
+        <script is:inline async src={ADSENSE_SCRIPT_SRC} crossorigin="anonymous"></script>
+      </>
+    )}
     <link
       rel="preload"
       href="/fonts/source-serif-var.woff2"
@@ -121,7 +127,7 @@ const websiteJsonLd = {
     <SiteFooter />
     <SearchDialog />
     <script src="../scripts/search.ts"></script>
-    {adsEnabled && <script src="../scripts/ads.ts"></script>}
+    {ADS_READY && <script src="../scripts/ads.ts"></script>}
     <script is:inline>
       (() => {
         const root = document.documentElement;

@@ -87,6 +87,10 @@ PUBLIC_AD_SLOT_SIDEBAR=1234567890 \
 npm run build
 ```
 
+Khi bật, `BaseLayout` render `adsbygoogle.js` và meta `google-adsense-account` trực tiếp trong
+`<head>` để AdSense xác minh trang từ HTML ban đầu; không chuyển hai thẻ này sang lazy-load bằng
+JavaScript. `src/scripts/ads.ts` chỉ đẩy các slot đang hiển thị vào hàng đợi của AdSense.
+
 ## Cấu trúc dự án
 
 ```

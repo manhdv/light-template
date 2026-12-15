@@ -1,34 +1,13 @@
 /**
- * AdSense loader.
+ * AdSense slot activation.
  *
- * Nothing here contacts Google until `window.__loadAds()` runs. BaseLayout
- * includes this module only when PUBLIC_ADS_DISABLED=false, and schedules the
- * first call after the page is idle. A consent flow can defer further by
- * assigning its own wrapper before calling `window.__loadAds()`.
+ * The adsbygoogle.js loader is server-rendered in the document head so AdSense
+ * can discover it without executing JavaScript. This module only queues the
+ * visible ad units; BaseLayout loads it when ads are enabled.
  */
-
-const ADSENSE_ORIGIN = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-const client = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
-
-let scriptInjected = false;
 
 function visible(element: Element): boolean {
   return element instanceof HTMLElement && element.offsetParent !== null;
-}
-
-function injectScript(): void {
-  if (scriptInjected || !client) return;
-  scriptInjected = true;
-
-  const existing = document.querySelector<HTMLScriptElement>('script[data-adsense-loader]');
-  if (existing) return;
-
-  const script = document.createElement('script');
-  script.async = true;
-  script.crossOrigin = 'anonymous';
-  script.dataset.adsenseLoader = 'true';
-  script.src = `${ADSENSE_ORIGIN}?client=${encodeURIComponent(client)}`;
-  document.head.append(script);
 }
 
 function pushVisibleSlots(): void {
@@ -44,21 +23,12 @@ function pushVisibleSlots(): void {
 }
 
 function loadAds(): void {
-  if (!client) return;
   pushVisibleSlots();
-  injectScript();
 }
 
 window.__loadAds = loadAds;
 
-function schedule(): void {
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(() => loadAds(), { timeout: 2500 });
-  } else {
-    window.setTimeout(() => loadAds(), 2000);
-  }
-}
-
 // A consent flow can set window.__ADS_DEFER = true before this module runs and
-// call window.__loadAds() after consent is collected.
-if (!window.__ADS_DEFER) schedule();
+// call window.__loadAds() after consent is collected. Otherwise queue slots as
+// soon as the module runs.
+if (!window.__ADS_DEFER) loadAds();
